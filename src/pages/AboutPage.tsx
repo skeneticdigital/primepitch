@@ -1,4 +1,3 @@
-import { Compass, Eye, Layers, ShieldCheck, Target, Users } from 'lucide-react';
 import { CREDIBILITY_CONFIG } from '../config/siteConfig';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { CtaSection } from '../components/ui/CtaSection';
@@ -6,31 +5,11 @@ import { GeometricWaveBg } from '../components/ui/GeometricWaveBg';
 import { SectionHeading } from '../components/ui/SectionHeading';
 
 const OPERATING_PRINCIPLES = [
-  {
-    number: '01',
-    title: 'Strategic Perspective',
-    icon: Compass,
-  },
-  {
-    number: '02',
-    title: 'Professional Accountability',
-    icon: Target,
-  },
-  {
-    number: '03',
-    title: 'Collaborative Expertise',
-    icon: Users,
-  },
-  {
-    number: '04',
-    title: 'Outcome Orientation',
-    icon: Layers,
-  },
-  {
-    number: '05',
-    title: 'Integrity & Confidentiality',
-    icon: ShieldCheck,
-  },
+  { number: '01', title: 'Strategic Perspective' },
+  { number: '02', title: 'Professional Accountability' },
+  { number: '03', title: 'Collaborative Expertise' },
+  { number: '04', title: 'Outcome Orientation' },
+  { number: '05', title: 'Integrity & Confidentiality' },
 ];
 
 export function AboutPage() {
@@ -41,35 +20,27 @@ export function AboutPage() {
 
   return (
     <>
-      {/* Section 1: Page Introduction */}
-      <section className="bg-architectural-grid relative overflow-hidden bg-[#202735] py-20 text-white lg:py-24">
-        <GeometricWaveBg variant="dark" position="top-right" />
+      {/* Distinctive Editorial Split Hero (Light Surface + Dark Manifesto Panel) */}
+      <section className="relative overflow-hidden border-b border-[#D9D9D9] bg-white py-20 lg:py-28">
+        <GeometricWaveBg variant="light" position="left" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-[2px] w-7 bg-[#FF5C07]" aria-hidden="true" />
-              <span className="text-xs font-semibold tracking-[0.2em] text-[#9DA8CF] uppercase">
-                About Prime Pitch Consulting
-              </span>
-            </div>
-            <h1 className="text-3xl leading-tight font-semibold text-white sm:text-5xl">
-              Bringing Strategic Perspective to Complex Business Decisions.
-            </h1>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden border-b border-[#D9D9D9] bg-white py-20 lg:py-24">
-        <GeometricWaveBg variant="light" position="bottom-right" />
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-7">
-              <p className="text-lg leading-relaxed text-[#202735]">
+          <div className="grid items-end gap-12 lg:grid-cols-12">
+            <div className="animate-editorial-in lg:col-span-7">
+              <div className="mb-5 flex items-center gap-3">
+                <span className="h-[2px] w-8 bg-[#FF5C07]" aria-hidden="true" />
+                <span className="text-[11px] font-semibold tracking-[0.22em] text-[#5366A8] uppercase">
+                  About Prime Pitch Consulting
+                </span>
+              </div>
+              <h1 className="text-4xl leading-[1.1] font-medium text-[#202735] sm:text-5xl lg:text-[56px]">
+                Bringing Strategic Perspective to Complex Business Decisions.
+              </h1>
+              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#202735]/85">
                 Prime Pitch Consulting is a management consulting and strategic advisory practice
                 connecting financial intelligence, technology, human capital and infrastructure
                 expertise.
               </p>
-              <p className="text-base leading-relaxed text-[#202735]/80">
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#202735]/75">
                 We work with enterprises, institutional investors and growth leaders to address
                 complex business requirements through integrated advisory capabilities and
                 structured execution. Our approach is grounded in a simple belief: meaningful
@@ -77,12 +48,13 @@ export function AboutPage() {
                 accountability.
               </p>
             </div>
-            <div className="flex items-center lg:col-span-5">
-              <div className="w-full border-l-4 border-[#FF5C07] bg-[#202735] p-8 text-white">
-                <p className="text-xs font-semibold tracking-[0.2em] text-[#9DA8CF] uppercase">
-                  Core Belief
+
+            <div className="lg:col-span-5">
+              <div className="border-t-4 border-[#FF5C07] bg-[#202735] p-9 text-white sm:p-11">
+                <p className="text-[11px] font-semibold tracking-[0.22em] text-[#9DA8CF] uppercase">
+                  Institutional Perspective
                 </p>
-                <p className="mt-3 font-[var(--font-heading)] text-xl leading-snug font-semibold tracking-[0.06em] uppercase sm:text-2xl">
+                <p className="mt-5 font-[var(--font-heading)] text-2xl leading-snug font-medium text-white sm:text-3xl">
                   WE SEE BUSINESS AS AN INTERCONNECTED ECOSYSTEM.
                 </p>
               </div>
@@ -91,54 +63,44 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Sections 2, 3, 4: Mission, Vision, Philosophy */}
-      <section className="border-b border-[#D9D9D9] bg-[#D9D9D9]/20 py-20 lg:py-24">
+      {/* Mission, Vision, Philosophy — Editorial Ruled Columns */}
+      <section className="border-b border-[#D9D9D9] bg-[#D9D9D9]/20 py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-3">
-            {/* Section 2: Our Mission */}
-            <div className="flex flex-col border border-[#D9D9D9] bg-white p-8">
-              <div className="mb-6 flex items-center justify-between border-b border-[#D9D9D9] pb-4">
-                <span className="text-xs font-semibold tracking-[0.2em] text-[#FF5C07] uppercase">
-                  Our Mission
-                </span>
-                <Target className="h-5 w-5 text-[#5366A8]" aria-hidden="true" />
-              </div>
-              <h2 className="text-2xl font-semibold text-[#202735]">
+          <div className="grid gap-px bg-[#D9D9D9] lg:grid-cols-3">
+            <div className="bg-white p-9 sm:p-10">
+              <span className="text-[11px] font-semibold tracking-[0.22em] text-[#FF5C07] uppercase">
+                01 — Our Mission
+              </span>
+              <h2 className="mt-5 text-2xl leading-snug font-medium text-[#202735] sm:text-3xl">
                 Connect Expertise with Opportunity
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#202735]/80">
+              <p className="mt-5 text-sm leading-relaxed text-[#202735]/75">
                 Support organisations through specialised advisory capabilities, strategic
                 alignment and execution-focused engagement.
               </p>
             </div>
 
-            {/* Section 3: Our Vision */}
-            <div className="flex flex-col border border-[#D9D9D9] bg-white p-8">
-              <div className="mb-6 flex items-center justify-between border-b border-[#D9D9D9] pb-4">
-                <span className="text-xs font-semibold tracking-[0.2em] text-[#FF5C07] uppercase">
-                  Our Vision
-                </span>
-                <Eye className="h-5 w-5 text-[#5366A8]" aria-hidden="true" />
-              </div>
-              <h2 className="text-2xl font-semibold text-[#202735]">
+            <div className="bg-white p-9 sm:p-10">
+              <span className="text-[11px] font-semibold tracking-[0.22em] text-[#FF5C07] uppercase">
+                02 — Our Vision
+              </span>
+              <h2 className="mt-5 text-2xl leading-snug font-medium text-[#202735] sm:text-3xl">
                 Be a Trusted Partner in Business Transformation
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#202735]/80">
+              <p className="mt-5 text-sm leading-relaxed text-[#202735]/75">
                 Build a consulting practice recognised for integrated thinking, professional
                 integrity and meaningful outcomes.
               </p>
             </div>
 
-            {/* Section 4: Our Philosophy */}
-            <div className="flex flex-col border border-[#D9D9D9] bg-white p-8">
-              <div className="mb-6 flex items-center justify-between border-b border-[#D9D9D9] pb-4">
-                <span className="text-xs font-semibold tracking-[0.2em] text-[#FF5C07] uppercase">
-                  Our Philosophy
-                </span>
-                <Layers className="h-5 w-5 text-[#5366A8]" aria-hidden="true" />
-              </div>
-              <h2 className="text-2xl font-semibold text-[#202735]">Think Beyond Functions</h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#202735]/80">
+            <div className="bg-white p-9 sm:p-10">
+              <span className="text-[11px] font-semibold tracking-[0.22em] text-[#FF5C07] uppercase">
+                03 — Our Philosophy
+              </span>
+              <h2 className="mt-5 text-2xl leading-snug font-medium text-[#202735] sm:text-3xl">
+                Think Beyond Functions
+              </h2>
+              <p className="mt-5 text-sm leading-relaxed text-[#202735]/75">
                 Bring financial, technological, human and operational expertise together to address
                 interconnected business needs.
               </p>
@@ -147,50 +109,50 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Section 5: Operating Principles */}
-      <section className="bg-white py-20 lg:py-24">
+      {/* Operating Principles — Editorial Numbered Band */}
+      <section className="bg-white py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="How We Operate"
-            title="Operating Principles"
-            description="Five principles that guide every advisory engagement and client relationship."
-          />
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <SectionHeading
+                eyebrow="How We Operate"
+                title="Operating Principles"
+                description="Five principles that guide every advisory engagement and client relationship."
+              />
+            </div>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {OPERATING_PRINCIPLES.map((principle) => {
-              const Icon = principle.icon;
-              return (
+            <div className="divide-y divide-[#D9D9D9] border-t border-[#202735] lg:col-span-8">
+              {OPERATING_PRINCIPLES.map((principle) => (
                 <div
                   key={principle.number}
-                  className="flex flex-col justify-between border border-[#D9D9D9] bg-white p-6 transition-colors hover:border-[#5366A8]"
+                  className="flex items-baseline gap-6 py-6 sm:gap-10"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-[var(--font-heading)] text-xl font-semibold text-[#FF5C07]">
-                      {principle.number}
-                    </span>
-                    <Icon className="h-5 w-5 text-[#5366A8]" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-8 text-base font-semibold text-[#202735]">{principle.title}</h3>
+                  <span className="font-[var(--font-heading)] text-2xl text-[#FF5C07]">
+                    {principle.number}
+                  </span>
+                  <h3 className="text-xl font-medium text-[#202735] sm:text-2xl">
+                    {principle.title}
+                  </h3>
                 </div>
-              );
-            })}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Configurable Credibility Section — Renders automatically when verified profiles are supplied */}
       {CREDIBILITY_CONFIG.leadershipProfiles.length > 0 && (
-        <section className="border-t border-[#D9D9D9] bg-[#D9D9D9]/20 py-20 lg:py-24">
+        <section className="border-t border-[#D9D9D9] bg-[#D9D9D9]/20 py-24">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <SectionHeading eyebrow="Leadership" title="Practice Leadership" />
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <div className="mt-12 grid gap-8 md:grid-cols-3">
               {CREDIBILITY_CONFIG.leadershipProfiles.map((profile) => (
-                <div key={profile.id} className="border border-[#D9D9D9] bg-white p-6">
-                  <h3 className="text-lg font-semibold text-[#202735]">{profile.name}</h3>
-                  <p className="mt-1 text-xs font-semibold tracking-[0.12em] text-[#5366A8] uppercase">
+                <div key={profile.id} className="border-t border-[#202735] pt-6">
+                  <h3 className="text-xl font-medium text-[#202735]">{profile.name}</h3>
+                  <p className="mt-1 text-xs font-semibold tracking-[0.14em] text-[#5366A8] uppercase">
                     {profile.role}
                   </p>
-                  <p className="mt-3 text-sm text-[#202735]/80">{profile.bio}</p>
+                  <p className="mt-4 text-sm text-[#202735]/80">{profile.bio}</p>
                 </div>
               ))}
             </div>

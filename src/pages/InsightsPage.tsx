@@ -25,21 +25,23 @@ export function InsightsPage() {
 
   return (
     <>
-      {/* Page Introduction */}
-      <section className="bg-architectural-grid relative overflow-hidden bg-[#202735] py-20 text-white lg:py-24">
-        <GeometricWaveBg variant="dark" position="top-right" />
+      {/* Editorial Journal Masthead Hero */}
+      <section className="relative overflow-hidden border-b-2 border-[#202735] bg-white py-20 lg:py-24">
+        <GeometricWaveBg variant="light" position="top-right" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-[2px] w-7 bg-[#FF5C07]" aria-hidden="true" />
-              <span className="text-xs font-semibold tracking-[0.2em] text-[#9DA8CF] uppercase">
-                Insights & Perspectives
-              </span>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-3xl">
+              <div className="mb-4 flex items-center gap-3">
+                <span className="h-[2px] w-8 bg-[#FF5C07]" aria-hidden="true" />
+                <span className="text-[11px] font-semibold tracking-[0.22em] text-[#5366A8] uppercase">
+                  Insights & Perspectives
+                </span>
+              </div>
+              <h1 className="text-4xl leading-[1.1] font-medium text-[#202735] sm:text-5xl lg:text-[56px]">
+                Perspectives for a Changing Business Landscape.
+              </h1>
             </div>
-            <h1 className="text-3xl leading-tight font-semibold text-white sm:text-5xl">
-              Perspectives for a Changing Business Landscape
-            </h1>
-            <p className="mt-5 text-base leading-relaxed text-[#D9D9D9] sm:text-lg">
+            <p className="max-w-md text-sm leading-relaxed text-[#202735]/75 sm:text-base">
               Business decisions are shaped by evolving markets, emerging technologies, capital
               dynamics and operational challenges.
             </p>
@@ -47,7 +49,7 @@ export function InsightsPage() {
         </div>
       </section>
 
-      {/* Five Content Categories */}
+      {/* Five Editorial Themes — Ruled Journal Index */}
       <section className="border-b border-[#D9D9D9] bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <SectionHeading
@@ -56,7 +58,7 @@ export function InsightsPage() {
             description="Our perspectives focus on the strategic dimensions that define modern enterprise performance."
           />
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 divide-y divide-[#D9D9D9] border-y border-[#202735]">
             {INSIGHT_CATEGORIES.map((category) => {
               const isSelected = selectedCategory === category.id;
               return (
@@ -66,29 +68,27 @@ export function InsightsPage() {
                   onClick={() =>
                     setSelectedCategory((prev) => (prev === category.id ? 'all' : category.id))
                   }
-                  className={`flex cursor-pointer flex-col border p-7 text-left transition-colors ${
+                  className={`grid w-full cursor-pointer items-baseline gap-4 px-4 py-7 text-left transition-colors sm:grid-cols-12 ${
                     isSelected
-                      ? 'border-[#FF5C07] bg-[#202735] text-white'
-                      : 'border-[#D9D9D9] bg-white text-[#202735] hover:border-[#5366A8]'
+                      ? 'bg-[#202735] text-white'
+                      : 'bg-white text-[#202735] hover:bg-[#D9D9D9]/20'
                   }`}
                 >
-                  <span
-                    className={`text-xs font-semibold tracking-[0.2em] uppercase ${
-                      isSelected ? 'text-[#FF5C07]' : 'text-[#FF5C07]'
-                    }`}
-                  >
-                    {category.number}
-                  </span>
-                  <h2
-                    className={`mt-3 text-lg font-semibold ${
-                      isSelected ? 'text-white' : 'text-[#202735]'
-                    }`}
-                  >
-                    {category.title}
-                  </h2>
+                  <div className="flex items-baseline gap-4 sm:col-span-5">
+                    <span className="font-[var(--font-heading)] text-2xl text-[#FF5C07]">
+                      {category.number}
+                    </span>
+                    <h2
+                      className={`text-xl font-medium sm:text-2xl ${
+                        isSelected ? 'text-white' : 'text-[#202735]'
+                      }`}
+                    >
+                      {category.title}
+                    </h2>
+                  </div>
                   <p
-                    className={`mt-2.5 text-sm leading-relaxed ${
-                      isSelected ? 'text-[#D9D9D9]' : 'text-[#202735]/80'
+                    className={`text-sm leading-relaxed sm:col-span-7 ${
+                      isSelected ? 'text-[#D9D9D9]' : 'text-[#202735]/75'
                     }`}
                   >
                     {category.description}
@@ -99,15 +99,15 @@ export function InsightsPage() {
           </div>
 
           {/* Highlight Banner */}
-          <div className="mt-12 border-l-4 border-[#FF5C07] bg-[#202735] px-8 py-6 text-white">
-            <p className="font-[var(--font-heading)] text-base font-semibold tracking-[0.14em] uppercase sm:text-lg">
+          <div className="mt-14 border-l-4 border-[#FF5C07] bg-[#202735] px-8 py-7 text-white">
+            <p className="font-[var(--font-heading)] text-xl font-medium tracking-[0.04em] sm:text-2xl">
               INFORMED PERSPECTIVES. BETTER BUSINESS CONVERSATIONS.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Published Articles / Professional Empty State */}
+      {/* Published Articles / Dignified Empty State */}
       <section className="bg-[#D9D9D9]/20 py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -142,14 +142,14 @@ export function InsightsPage() {
               ))}
             </div>
           ) : (
-            <div className="mt-12 border border-[#D9D9D9] bg-white p-10 text-center sm:p-14">
+            <div className="mt-12 border border-[#D9D9D9] bg-white p-12 text-center sm:p-16">
               <div className="mx-auto flex h-12 w-12 items-center justify-center bg-[#202735] text-white">
                 <BookOpen className="h-5 w-5 text-[#FF5C07]" aria-hidden="true" />
               </div>
-              <h3 className="mt-5 text-xl font-semibold text-[#202735]">
+              <h3 className="mt-6 text-2xl font-medium text-[#202735]">
                 Editorial Publications Coming Soon
               </h3>
-              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#202735]/80">
+              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#202735]/75">
                 Prime Pitch Consulting is preparing approved perspectives across our five core
                 themes. Published research, briefings and commentary will appear here once released.
               </p>

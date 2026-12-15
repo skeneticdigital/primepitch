@@ -24,25 +24,25 @@ export function CtaSection({
   secondaryTo,
 }: CtaSectionProps) {
   return (
-    <section className="bg-architectural-grid relative overflow-hidden border-t border-[#9DA8CF]/20 bg-[#202735] py-20 text-white lg:py-24">
-      <GeometricWaveBg variant="dark" position="top-right" />
+    <section className="bg-architectural-grid relative overflow-hidden border-t border-[#9DA8CF]/30 bg-[#5366A8] py-20 text-white lg:py-24">
+      <GeometricWaveBg variant="dark" position="full" />
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
+        <div className="grid items-end gap-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <div className="mb-3 flex items-center gap-3">
-              <span className="h-[2px] w-7 bg-[#FF5C07]" aria-hidden="true" />
-              <span className="text-xs font-semibold tracking-[0.2em] text-[#9DA8CF] uppercase">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="h-[2px] w-8 bg-[#FF5C07]" aria-hidden="true" />
+              <span className="text-[11px] font-semibold tracking-[0.22em] text-white/85 uppercase">
                 {eyebrow}
               </span>
             </div>
-            <h2 className="text-3xl leading-tight font-semibold text-white sm:text-4xl">
+            <h2 className="text-3xl leading-[1.15] font-medium text-white sm:text-4xl lg:text-[44px]">
               {heading}
             </h2>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#D9D9D9] sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-[17px]">
               {description}
             </p>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-end">
+          <div className="flex flex-col gap-3.5 sm:flex-row lg:col-span-4 lg:flex-col lg:items-end">
             {ctaHref ? (
               <Button href={ctaHref} variant="primary" size="lg" className="w-full sm:w-auto">
                 <span>{ctaLabel}</span>
@@ -55,7 +55,12 @@ export function CtaSection({
               </Button>
             )}
             {secondaryLabel && secondaryTo && (
-              <Button to={secondaryTo} variant="outline-light" size="lg" className="w-full sm:w-auto">
+              <Button
+                to={secondaryTo}
+                variant="outline-light"
+                size="lg"
+                className="w-full sm:w-auto"
+              >
                 {secondaryLabel}
               </Button>
             )}

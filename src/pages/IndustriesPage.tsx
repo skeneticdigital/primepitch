@@ -1,8 +1,9 @@
+import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { INDUSTRY_ENVIRONMENTS } from '../data/industries';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { CtaSection } from '../components/ui/CtaSection';
 import { GeometricWaveBg } from '../components/ui/GeometricWaveBg';
-import { IndustryCard } from '../components/ui/IndustryCard';
 
 export function IndustriesPage() {
   usePageMeta(
@@ -12,48 +13,90 @@ export function IndustriesPage() {
 
   return (
     <>
-      {/* Page Header */}
-      <section className="bg-architectural-grid relative overflow-hidden bg-[#202735] py-20 text-white lg:py-24">
-        <GeometricWaveBg variant="dark" position="top-right" />
+      {/* Distinctive Asymmetrical Navy Hero */}
+      <section className="bg-architectural-grid relative overflow-hidden bg-[#202735] py-24 text-white lg:py-28">
+        <GeometricWaveBg variant="dark" position="full" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-[2px] w-7 bg-[#FF5C07]" aria-hidden="true" />
-              <span className="text-xs font-semibold tracking-[0.2em] text-[#9DA8CF] uppercase">
-                Industries & Client Environments
-              </span>
+          <div className="grid items-end gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <div className="mb-5 flex items-center gap-3">
+                <span className="h-[2px] w-8 bg-[#FF5C07]" aria-hidden="true" />
+                <span className="text-[11px] font-semibold tracking-[0.22em] text-[#9DA8CF] uppercase">
+                  Industries & Client Environments
+                </span>
+              </div>
+              <h1 className="text-4xl leading-[1.1] font-medium text-white sm:text-5xl lg:text-[56px]">
+                Different Industries. Distinct Challenges.{' '}
+                <span className="italic text-[#D9D9D9]">A Connected Advisory Perspective.</span>
+              </h1>
             </div>
-            <h1 className="text-3xl leading-tight font-semibold text-white sm:text-5xl">
-              Different Industries. Distinct Challenges. A Connected Advisory Perspective.
-            </h1>
-            <p className="mt-5 text-base leading-relaxed text-[#D9D9D9] sm:text-lg">
-              Our multidisciplinary capabilities allow us to engage with organisations across
-              different business environments, aligning relevant expertise with their specific
-              requirements.
-            </p>
+            <div className="lg:col-span-4">
+              <p className="border-l border-[#9DA8CF]/30 pl-6 text-sm leading-relaxed text-[#D9D9D9] sm:text-base">
+                Our multidisciplinary capabilities allow us to engage with organisations across
+                different business environments, aligning relevant expertise with their specific
+                requirements.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Five Industry / Client-Environment Cards */}
-      <section className="bg-[#D9D9D9]/20 py-20 lg:py-24">
+      {/* Editorial Numbered Client-Environment Rows */}
+      <section className="bg-white py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="divide-y divide-[#D9D9D9] border-y border-[#202735]">
             {INDUSTRY_ENVIRONMENTS.map((industry) => (
-              <IndustryCard key={industry.id} industry={industry} />
+              <article
+                key={industry.id}
+                className="grid items-start gap-8 py-10 lg:grid-cols-12"
+              >
+                <div className="flex items-baseline gap-5 lg:col-span-5">
+                  <span className="font-[var(--font-heading)] text-3xl text-[#FF5C07]">
+                    {industry.number}
+                  </span>
+                  <h2 className="text-2xl font-medium text-[#202735] sm:text-3xl">
+                    {industry.title}
+                  </h2>
+                </div>
+
+                <div className="lg:col-span-5">
+                  <p className="text-base leading-relaxed text-[#202735]/80">
+                    {industry.description}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {industry.connectedPractices.map((practice) => (
+                      <span
+                        key={practice}
+                        className="border border-[#D9D9D9] bg-[#D9D9D9]/20 px-3 py-1 text-xs text-[#202735]"
+                      >
+                        {practice}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex lg:col-span-2 lg:justify-end">
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.14em] text-[#5366A8] uppercase transition-colors hover:text-[#FF5C07]"
+                  >
+                    <span>Discuss</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
 
           {/* Closing Highlight */}
-          <div className="mt-14 border-l-4 border-[#FF5C07] bg-[#202735] px-8 py-7 text-white">
-            <p className="font-[var(--font-heading)] text-base font-semibold tracking-[0.14em] uppercase sm:text-xl">
+          <div className="mt-16 border-l-4 border-[#FF5C07] bg-[#202735] px-8 py-8 text-white">
+            <p className="font-[var(--font-heading)] text-xl font-medium tracking-[0.04em] sm:text-2xl">
               EXPERTISE THAT EXTENDS BEYOND INDUSTRY BOUNDARIES.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Final Consultation CTA */}
       <CtaSection
         eyebrow="Start a Discussion"
         heading="Align Specialist Expertise with Your Business Environment."

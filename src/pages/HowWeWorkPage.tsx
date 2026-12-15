@@ -16,80 +16,75 @@ export function HowWeWorkPage() {
 
   return (
     <>
-      {/* Page Introduction */}
-      <section className="bg-architectural-grid relative overflow-hidden bg-[#202735] py-20 text-white lg:py-24">
-        <GeometricWaveBg variant="dark" position="top-right" />
+      {/* Distinctive Light Editorial Hero */}
+      <section className="relative overflow-hidden border-b border-[#D9D9D9] bg-white py-20 lg:py-28">
+        <GeometricWaveBg variant="light" position="full" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-[2px] w-7 bg-[#FF5C07]" aria-hidden="true" />
-              <span className="text-xs font-semibold tracking-[0.2em] text-[#9DA8CF] uppercase">
+          <div className="max-w-4xl">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-[2px] w-8 bg-[#FF5C07]" aria-hidden="true" />
+              <span className="text-[11px] font-semibold tracking-[0.22em] text-[#5366A8] uppercase">
                 How We Work
               </span>
             </div>
-            <h1 className="text-3xl leading-tight font-semibold text-white sm:text-5xl">
-              A Structured Approach to Complex Business Mandates
+            <h1 className="text-4xl leading-[1.1] font-medium text-[#202735] sm:text-5xl lg:text-[56px]">
+              A Structured Approach to Complex Business Mandates.
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-[#D9D9D9] sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#202735]/75 sm:text-lg">
               Effective consulting requires a clear understanding of the challenge, the right
               specialist expertise and disciplined execution.
             </p>
           </div>
-        </div>
-      </section>
 
-      {/* Three Working Stages — Process Diagram & Timeline */}
-      <section className="border-b border-[#D9D9D9] bg-white py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Our Methodology"
-            title="Diagnose → Architect → Execute"
-            description="Every engagement follows a disciplined three-stage progression from clarity to measurable execution."
-          />
-
-          {/* Horizontal Process Connector Bar (Desktop) */}
-          <div className="mt-12 hidden items-center justify-between border border-[#D9D9D9] bg-[#D9D9D9]/20 px-8 py-4 lg:flex">
+          {/* Horizontal Progression Bar */}
+          <div className="mt-14 hidden items-center justify-between border-y border-[#202735] py-5 lg:flex">
             {WORKING_STAGES.map((stage, index) => (
               <div key={stage.number} className="flex items-center gap-6">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center bg-[#202735] text-xs font-semibold text-white">
+                <div className="flex items-baseline gap-3">
+                  <span className="font-[var(--font-heading)] text-2xl text-[#FF5C07]">
                     0{index + 1}
                   </span>
-                  <span className="text-xs font-semibold tracking-[0.16em] text-[#202735] uppercase">
+                  <span className="text-xs font-semibold tracking-[0.18em] text-[#202735] uppercase">
                     {stage.label}
                   </span>
                 </div>
                 {index < WORKING_STAGES.length - 1 && (
-                  <ArrowRight className="h-4 w-4 text-[#FF5C07]" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 text-[#7186B8]" aria-hidden="true" />
                 )}
               </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* Three Stage Cards */}
-          <div className="mt-8 grid gap-8 lg:grid-cols-3">
-            {WORKING_STAGES.map((stage) => (
-              <article
-                key={stage.number}
-                className="flex flex-col border border-[#D9D9D9] bg-white p-8"
-              >
-                <div className="border-b border-[#D9D9D9] pb-5">
-                  <span className="text-xs font-semibold tracking-[0.2em] text-[#FF5C07] uppercase">
-                    {stage.number}
-                  </span>
-                  <h2 className="mt-1.5 text-lg font-semibold tracking-[0.06em] text-[#5366A8] uppercase">
+      {/* Three Working Stages — Architectural Columns */}
+      <section className="border-b border-[#D9D9D9] bg-[#D9D9D9]/20 py-24 lg:py-28">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="grid gap-px bg-[#D9D9D9] lg:grid-cols-3">
+            {WORKING_STAGES.map((stage, idx) => (
+              <article key={stage.number} className="flex flex-col bg-white p-9 sm:p-10">
+                <div className="border-b border-[#D9D9D9] pb-6">
+                  <div className="flex items-baseline justify-between">
+                    <span className="text-[11px] font-semibold tracking-[0.22em] text-[#FF5C07] uppercase">
+                      {stage.number}
+                    </span>
+                    <span className="font-[var(--font-heading)] text-4xl text-[#D9D9D9]">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <h2 className="mt-2 text-xs font-semibold tracking-[0.14em] text-[#5366A8] uppercase">
                     {stage.label}
                   </h2>
-                  <p className="mt-3 font-[var(--font-heading)] text-xl font-semibold text-[#202735]">
+                  <p className="mt-4 font-[var(--font-heading)] text-2xl leading-snug font-medium text-[#202735]">
                     {stage.heading}
                   </p>
                 </div>
 
-                <div className="mt-6">
-                  <p className="text-[11px] font-semibold tracking-[0.16em] text-[#7186B8] uppercase">
+                <div className="mt-7">
+                  <p className="text-[11px] font-semibold tracking-[0.18em] text-[#7186B8] uppercase">
                     Key Activities
                   </p>
-                  <ul className="mt-4 space-y-3">
+                  <ul className="mt-4 space-y-3.5">
                     {stage.activities.map((activity) => (
                       <li
                         key={activity}
@@ -110,8 +105,8 @@ export function HowWeWorkPage() {
         </div>
       </section>
 
-      {/* Engagement Commitment */}
-      <section className="bg-[#D9D9D9]/20 py-20 lg:py-24">
+      {/* Engagement Commitment — Editorial Grid */}
+      <section className="bg-white py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <SectionHeading
             eyebrow="Engagement Commitment"
@@ -119,26 +114,22 @@ export function HowWeWorkPage() {
             description="A consistent commitment to professionalism throughout every engagement."
           />
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-10 border-t border-[#202735] pt-12 sm:grid-cols-2 lg:grid-cols-4">
             {ENGAGEMENT_COMMITMENTS.map((item) => (
-              <div
-                key={item.number}
-                className="flex flex-col border border-[#D9D9D9] bg-white p-7"
-              >
-                <span className="font-[var(--font-heading)] text-2xl font-semibold text-[#FF5C07]">
+              <div key={item.number} className="flex flex-col">
+                <span className="font-[var(--font-heading)] text-4xl text-[#FF5C07]">
                   {item.number}
                 </span>
-                <h3 className="mt-5 text-sm font-semibold tracking-[0.12em] text-[#202735] uppercase">
+                <h3 className="mt-5 font-[var(--font-heading)] text-xl font-medium text-[#202735]">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#202735]/80">{item.description}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#202735]/75">{item.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
       <CtaSection
         eyebrow="Executive Consultation"
         heading="Ready to Structure Your Next Mandate?"
