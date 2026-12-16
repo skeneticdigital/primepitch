@@ -7,11 +7,11 @@ export function NotFoundPage() {
   return (
     <section className="bg-white py-28">
       <div className="mx-auto max-w-2xl px-6 text-center lg:px-8">
-        <p className="text-xs font-semibold tracking-[0.22em] text-[#FF5C07] uppercase">404</p>
-        <h1 className="mt-3 text-3xl font-semibold text-[#202735] sm:text-4xl">
+        <p className="text-xs font-semibold tracking-[0.22em] text-[#C5A36A] uppercase">404</p>
+        <h1 className="mt-3 text-3xl font-semibold text-[#101D35] sm:text-4xl">
           Page Not Found
         </h1>
-        <p className="mt-4 text-base text-[#202735]/75">
+        <p className="mt-4 text-base text-[#101D35]/75">
           The page you are looking for does not exist or has been moved.
         </p>
         <div className="mt-8 flex justify-center gap-4">

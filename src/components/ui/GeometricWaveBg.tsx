@@ -95,9 +95,9 @@ export function GeometricWaveBg({
   variant = 'light',
   position = 'full',
 }: GeometricWaveBgProps) {
-  // Brand-aligned soft blue / light blue tones
-  const strokeColor = variant === 'dark' ? '#9DA8CF' : '#7186B8';
-  const baseOpacity = variant === 'dark' ? 0.14 : 0.18;
+  // Subtle Muted Gold on dark surfaces, Corporate Blue on light surfaces
+  const strokeColor = variant === 'dark' ? '#C5A36A' : '#203D65';
+  const baseOpacity = variant === 'dark' ? 0.12 : 0.09;
 
   const showLeft = position === 'left' || position === 'full';
   const showTopRight = position === 'top-right' || position === 'both' || position === 'full';

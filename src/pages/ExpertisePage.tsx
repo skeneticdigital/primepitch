@@ -14,13 +14,13 @@ export function ExpertisePage() {
   return (
     <>
       {/* Distinctive Architectural Navy Hero with 3-Pillar Index Bar */}
-      <section className="bg-architectural-grid relative overflow-hidden bg-[#202735] pt-24 pb-16 text-white lg:pt-28 lg:pb-20">
+      <section className="bg-architectural-grid relative overflow-hidden bg-[#101D35] pt-24 pb-16 text-white lg:pt-28 lg:pb-20">
         <GeometricWaveBg variant="dark" position="full" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
           <div className="max-w-4xl">
             <div className="mb-5 flex items-center gap-3">
-              <span className="h-[2px] w-8 bg-[#FF5C07]" aria-hidden="true" />
-              <span className="text-[11px] font-semibold tracking-[0.22em] text-[#9DA8CF] uppercase">
+              <span className="h-[2px] w-8 bg-[#C5A36A]" aria-hidden="true" />
+              <span className="text-[11px] font-semibold tracking-[0.22em] text-[#C5A36A] uppercase">
                 Our Expertise
               </span>
             </div>
@@ -36,14 +36,14 @@ export function ExpertisePage() {
           </div>
 
           {/* 3-Pillar Horizontal Index Bar */}
-          <div className="mt-14 grid gap-px bg-[#9DA8CF]/20 border border-[#9DA8CF]/20 sm:grid-cols-3">
+          <div className="mt-14 grid gap-px bg-[#C5A36A]/20 border border-[#C5A36A]/20 sm:grid-cols-3">
             {SERVICE_CATEGORIES.map((category) => (
               <a
                 key={category.id}
                 href={`#${category.id}`}
-                className="group bg-[#202735]/95 p-6 transition-colors hover:bg-[#5366A8]/20"
+                className="group bg-[#101D35]/95 p-6 transition-colors hover:bg-[#203D65]/20"
               >
-                <span className="text-[11px] font-semibold tracking-[0.2em] text-[#FF5C07] uppercase">
+                <span className="text-[11px] font-semibold tracking-[0.2em] text-[#C5A36A] uppercase">
                   {category.number}
                 </span>
                 <p className="mt-2 font-[var(--font-heading)] text-xl font-medium text-white group-hover:text-[#D9D9D9]">
@@ -62,26 +62,26 @@ export function ExpertisePage() {
           <section
             key={category.id}
             id={category.id}
-            className={`scroll-mt-24 border-b border-[#D9D9D9] py-24 lg:py-28 ${
-              isAlternate ? 'bg-[#D9D9D9]/20' : 'bg-white'
+            className={`scroll-mt-24 border-b border-[#101D35]/15 py-24 lg:py-28 ${
+              isAlternate ? 'bg-[#F5F4F0]' : 'bg-white'
             }`}
           >
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               {/* Category Header */}
-              <div className="mb-14 flex flex-col justify-between gap-4 border-b border-[#202735] pb-7 lg:flex-row lg:items-end">
+              <div className="mb-14 flex flex-col justify-between gap-4 border-b border-[#101D35] pb-7 lg:flex-row lg:items-end">
                 <div>
-                  <span className="text-[11px] font-semibold tracking-[0.22em] text-[#FF5C07] uppercase">
+                  <span className="text-[11px] font-semibold tracking-[0.22em] text-[#C5A36A] uppercase">
                     {category.number}
                   </span>
-                  <h2 className="mt-2 text-3xl font-medium text-[#202735] sm:text-4xl">
+                  <h2 className="mt-2 text-3xl font-medium text-[#101D35] sm:text-4xl">
                     {category.title}
                   </h2>
                 </div>
-                <p className="max-w-md text-sm text-[#5366A8]">{category.subtitle}</p>
+                <p className="max-w-md text-sm text-[#203D65]">{category.subtitle}</p>
               </div>
 
               {/* Editorial Practice Rows */}
-              <div className="divide-y divide-[#D9D9D9]">
+              <div className="divide-y divide-[#101D35]/10">
                 {category.services.map((service) => (
                   <article
                     key={service.id}
@@ -92,28 +92,28 @@ export function ExpertisePage() {
                       {/* Left: Practice Number, Name & Heading */}
                       <div className="lg:col-span-5">
                         <div className="flex items-baseline gap-4">
-                          <span className="font-[var(--font-heading)] text-3xl text-[#FF5C07]">
+                          <span className="font-[var(--font-heading)] text-3xl text-[#C5A36A]">
                             {service.number}
                           </span>
-                          <h3 className="text-2xl leading-snug font-medium text-[#202735] sm:text-3xl">
+                          <h3 className="text-2xl leading-snug font-medium text-[#101D35] sm:text-3xl">
                             {service.name}
                           </h3>
                         </div>
 
-                        <p className="mt-4 font-[var(--font-heading)] text-xl italic text-[#5366A8]">
+                        <p className="mt-4 font-[var(--font-heading)] text-xl italic text-[#203D65]">
                           {service.heading}
                         </p>
 
-                        <p className="mt-3 text-sm leading-relaxed text-[#202735]/75">
+                        <p className="mt-3 text-sm leading-relaxed text-[#101D35]/75">
                           {service.shortDescription}
                         </p>
 
                         {service.value && (
-                          <div className="mt-6 border-l-2 border-[#FF5C07] pl-4">
-                            <p className="text-[11px] font-semibold tracking-[0.18em] text-[#5366A8] uppercase">
+                          <div className="mt-6 border-l-2 border-[#C5A36A] pl-4">
+                            <p className="text-[11px] font-semibold tracking-[0.18em] text-[#203D65] uppercase">
                               Value Delivered
                             </p>
-                            <p className="mt-1 text-sm font-medium text-[#202735]">
+                            <p className="mt-1 text-sm font-medium text-[#101D35]">
                               {service.value}
                             </p>
                           </div>
@@ -121,19 +121,19 @@ export function ExpertisePage() {
                       </div>
 
                       {/* Right: Capabilities & Enquiry Link */}
-                      <div className="flex flex-col justify-between lg:col-span-7 lg:border-l lg:border-[#D9D9D9] lg:pl-10">
+                      <div className="flex flex-col justify-between lg:col-span-7 lg:border-l lg:border-[#101D35]/15 lg:pl-10">
                         <div>
-                          <p className="text-[11px] font-semibold tracking-[0.2em] text-[#7186B8] uppercase">
+                          <p className="text-[11px] font-semibold tracking-[0.2em] text-[#203D65] uppercase">
                             Core Capabilities
                           </p>
                           <ul className="mt-5 grid gap-3.5 sm:grid-cols-2">
                             {service.services.map((item) => (
                               <li
                                 key={item}
-                                className="flex items-start gap-2.5 text-sm text-[#202735]"
+                                className="flex items-start gap-2.5 text-sm text-[#101D35]"
                               >
                                 <Check
-                                  className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C07]"
+                                  className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A36A]"
                                   aria-hidden="true"
                                 />
                                 <span>{item}</span>

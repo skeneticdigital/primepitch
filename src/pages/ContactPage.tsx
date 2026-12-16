@@ -22,13 +22,13 @@ export function ContactPage() {
   return (
     <>
       {/* Distinctive Editorial Navy Header */}
-      <section className="bg-architectural-grid relative overflow-hidden bg-[#202735] py-20 text-white lg:py-28">
+      <section className="bg-architectural-grid relative overflow-hidden bg-[#101D35] py-20 text-white lg:py-28">
         <GeometricWaveBg variant="dark" position="full" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="mb-5 flex items-center gap-3">
-              <span className="h-[2px] w-8 bg-[#FF5C07]" aria-hidden="true" />
-              <span className="text-[11px] font-semibold tracking-[0.22em] text-[#9DA8CF] uppercase">
+              <span className="h-[2px] w-8 bg-[#C5A36A]" aria-hidden="true" />
+              <span className="text-[11px] font-semibold tracking-[0.22em] text-[#C5A36A] uppercase">
                 Contact Us
               </span>
             </div>
@@ -45,16 +45,16 @@ export function ContactPage() {
       </section>
 
       {/* Main Contact Grid */}
-      <section className="bg-[#D9D9D9]/20 py-20 lg:py-24">
+      <section className="bg-[#F5F4F0] py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Left: Contact Form */}
-            <div className="border border-[#D9D9D9] bg-white p-8 sm:p-11 lg:col-span-8">
-              <div className="mb-9 border-b border-[#D9D9D9] pb-6">
-                <h2 className="text-3xl font-medium text-[#202735]">
+            <div className="border border-[#101D35]/15 bg-white p-8 sm:p-11 lg:col-span-8">
+              <div className="mb-9 border-b border-[#101D35]/15 pb-6">
+                <h2 className="text-3xl font-medium text-[#101D35]">
                   Tell Us About Your Business Requirement
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#202735]/75 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-[#101D35]/75 sm:text-base">
                   Share a brief overview of your objectives or challenges. Our team will review
                   your enquiry and determine the appropriate next steps.
                 </p>
@@ -68,10 +68,10 @@ export function ContactPage() {
               {/* Executive Consultation Booking Box */}
               <div
                 id="consultation-booking-info"
-                className="border-t-4 border-[#FF5C07] bg-[#202735] p-8 text-white"
+                className="border-t-4 border-[#C5A36A] bg-[#101D35] p-8 text-white"
               >
                 <div className="flex items-center gap-3">
-                  <CalendarClock className="h-5 w-5 text-[#FF5C07]" aria-hidden="true" />
+                  <CalendarClock className="h-5 w-5 text-[#C5A36A]" aria-hidden="true" />
                   <h3 className="font-[var(--font-heading)] text-xl font-medium">
                     Executive Consultation
                   </h3>
@@ -93,7 +93,7 @@ export function ContactPage() {
                     </Button>
                   </div>
                 ) : (
-                  <div className="mt-5 border border-[#9DA8CF]/30 bg-white/5 p-4 text-xs leading-relaxed text-[#9DA8CF]">
+                  <div className="mt-5 border border-[#C5A36A]/30 bg-white/5 p-4 text-xs leading-relaxed text-[#C5A36A]">
                     Direct consultation scheduling link is pending client approval
                     (VITE_CONSULTATION_BOOKING_URL). Please submit your requirement using the
                     enquiry form and our team will coordinate a suitable time.
@@ -102,28 +102,28 @@ export function ContactPage() {
               </div>
 
               {/* Official Contact Information (Configurable) */}
-              <div className="border border-[#D9D9D9] bg-white p-8">
-                <h3 className="font-[var(--font-body)] text-[11px] font-semibold tracking-[0.22em] text-[#5366A8] uppercase">
+              <div className="border border-[#101D35]/15 bg-white p-8">
+                <h3 className="font-[var(--font-body)] text-[11px] font-semibold tracking-[0.22em] text-[#203D65] uppercase">
                   Official Contact Details
                 </h3>
 
                 <dl className="mt-6 space-y-5 text-sm">
                   <div className="flex items-start gap-3">
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C07]" aria-hidden="true" />
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A36A]" aria-hidden="true" />
                     <div>
-                      <dt className="text-xs font-semibold tracking-[0.1em] text-[#202735] uppercase">
+                      <dt className="text-xs font-semibold tracking-[0.1em] text-[#101D35] uppercase">
                         Business Email
                       </dt>
-                      <dd className="mt-1 text-[#202735]/80">
+                      <dd className="mt-1 text-[#101D35]/80">
                         {CONTACT_CONFIG.email ? (
                           <a
                             href={`mailto:${CONTACT_CONFIG.email}`}
-                            className="hover:text-[#FF5C07]"
+                            className="hover:text-[#C5A36A]"
                           >
                             {CONTACT_CONFIG.email}
                           </a>
                         ) : (
-                          <span className="text-xs text-[#7186B8]">
+                          <span className="text-xs text-[#203D65]">
                             Pending official confirmation
                           </span>
                         )}
@@ -132,16 +132,16 @@ export function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C07]" aria-hidden="true" />
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A36A]" aria-hidden="true" />
                     <div>
-                      <dt className="text-xs font-semibold tracking-[0.1em] text-[#202735] uppercase">
+                      <dt className="text-xs font-semibold tracking-[0.1em] text-[#101D35] uppercase">
                         Official Phone
                       </dt>
-                      <dd className="mt-1 text-[#202735]/80">
+                      <dd className="mt-1 text-[#101D35]/80">
                         {CONTACT_CONFIG.phone ? (
                           CONTACT_CONFIG.phone
                         ) : (
-                          <span className="text-xs text-[#7186B8]">
+                          <span className="text-xs text-[#203D65]">
                             Pending official confirmation
                           </span>
                         )}
@@ -150,16 +150,16 @@ export function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C07]" aria-hidden="true" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A36A]" aria-hidden="true" />
                     <div>
-                      <dt className="text-xs font-semibold tracking-[0.1em] text-[#202735] uppercase">
+                      <dt className="text-xs font-semibold tracking-[0.1em] text-[#101D35] uppercase">
                         Office Address
                       </dt>
-                      <dd className="mt-1 text-[#202735]/80">
+                      <dd className="mt-1 text-[#101D35]/80">
                         {CONTACT_CONFIG.officeAddress ? (
                           CONTACT_CONFIG.officeAddress
                         ) : (
-                          <span className="text-xs text-[#7186B8]">
+                          <span className="text-xs text-[#203D65]">
                             Pending official confirmation
                           </span>
                         )}
@@ -170,12 +170,12 @@ export function ContactPage() {
               </div>
 
               {/* Confidentiality Assurance */}
-              <div className="border-l-4 border-[#5366A8] bg-white p-6">
-                <div className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.16em] text-[#202735] uppercase">
-                  <Shield className="h-4 w-4 text-[#5366A8]" aria-hidden="true" />
+              <div className="border-l-4 border-[#203D65] bg-white p-6">
+                <div className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.16em] text-[#101D35] uppercase">
+                  <Shield className="h-4 w-4 text-[#203D65]" aria-hidden="true" />
                   <span>Confidentiality</span>
                 </div>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#202735]/80">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#101D35]/80">
                   {SITE_CONFIG.confidentialityStatement}
                 </p>
               </div>

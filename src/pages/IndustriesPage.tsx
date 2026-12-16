@@ -14,14 +14,14 @@ export function IndustriesPage() {
   return (
     <>
       {/* Distinctive Asymmetrical Navy Hero */}
-      <section className="bg-architectural-grid relative overflow-hidden bg-[#202735] py-24 text-white lg:py-28">
+      <section className="bg-architectural-grid relative overflow-hidden bg-[#101D35] py-24 text-white lg:py-28">
         <GeometricWaveBg variant="dark" position="full" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <div className="mb-5 flex items-center gap-3">
-                <span className="h-[2px] w-8 bg-[#FF5C07]" aria-hidden="true" />
-                <span className="text-[11px] font-semibold tracking-[0.22em] text-[#9DA8CF] uppercase">
+                <span className="h-[2px] w-8 bg-[#C5A36A]" aria-hidden="true" />
+                <span className="text-[11px] font-semibold tracking-[0.22em] text-[#C5A36A] uppercase">
                   Industries & Client Environments
                 </span>
               </div>
@@ -31,7 +31,7 @@ export function IndustriesPage() {
               </h1>
             </div>
             <div className="lg:col-span-4">
-              <p className="border-l border-[#9DA8CF]/30 pl-6 text-sm leading-relaxed text-[#D9D9D9] sm:text-base">
+              <p className="border-l border-[#C5A36A]/30 pl-6 text-sm leading-relaxed text-[#D9D9D9] sm:text-base">
                 Our multidisciplinary capabilities allow us to engage with organisations across
                 different business environments, aligning relevant expertise with their specific
                 requirements.
@@ -44,30 +44,30 @@ export function IndustriesPage() {
       {/* Editorial Numbered Client-Environment Rows */}
       <section className="bg-white py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="divide-y divide-[#D9D9D9] border-y border-[#202735]">
+          <div className="divide-y divide-[#101D35]/10 border-y border-[#101D35]">
             {INDUSTRY_ENVIRONMENTS.map((industry) => (
               <article
                 key={industry.id}
                 className="grid items-start gap-8 py-10 lg:grid-cols-12"
               >
                 <div className="flex items-baseline gap-5 lg:col-span-5">
-                  <span className="font-[var(--font-heading)] text-3xl text-[#FF5C07]">
+                  <span className="font-[var(--font-heading)] text-3xl text-[#C5A36A]">
                     {industry.number}
                   </span>
-                  <h2 className="text-2xl font-medium text-[#202735] sm:text-3xl">
+                  <h2 className="text-2xl font-medium text-[#101D35] sm:text-3xl">
                     {industry.title}
                   </h2>
                 </div>
 
                 <div className="lg:col-span-5">
-                  <p className="text-base leading-relaxed text-[#202735]/80">
+                  <p className="text-base leading-relaxed text-[#101D35]/80">
                     {industry.description}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {industry.connectedPractices.map((practice) => (
                       <span
                         key={practice}
-                        className="border border-[#D9D9D9] bg-[#D9D9D9]/20 px-3 py-1 text-xs text-[#202735]"
+                        className="border border-[#101D35]/15 bg-[#F5F4F0] px-3 py-1 text-xs text-[#101D35]"
                       >
                         {practice}
                       </span>
@@ -78,7 +78,7 @@ export function IndustriesPage() {
                 <div className="flex lg:col-span-2 lg:justify-end">
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.14em] text-[#5366A8] uppercase transition-colors hover:text-[#FF5C07]"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.14em] text-[#203D65] uppercase transition-colors hover:text-[#C5A36A]"
                   >
                     <span>Discuss</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -89,7 +89,7 @@ export function IndustriesPage() {
           </div>
 
           {/* Closing Highlight */}
-          <div className="mt-16 border-l-4 border-[#FF5C07] bg-[#202735] px-8 py-8 text-white">
+          <div className="mt-16 border-l-4 border-[#C5A36A] bg-[#101D35] px-8 py-8 text-white">
             <p className="font-[var(--font-heading)] text-xl font-medium tracking-[0.04em] sm:text-2xl">
               EXPERTISE THAT EXTENDS BEYOND INDUSTRY BOUNDARIES.
             </p>

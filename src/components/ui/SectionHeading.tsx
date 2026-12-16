@@ -23,10 +23,10 @@ export function SectionHeading({
     <div className={`flex max-w-3xl flex-col ${alignClasses} ${className}`}>
       {eyebrow && (
         <div className="mb-4 flex items-center gap-3">
-          <span className="h-[2px] w-8 bg-[#FF5C07]" aria-hidden="true" />
+          <span className="h-[2px] w-8 bg-[#C5A36A]" aria-hidden="true" />
           <span
             className={`text-[11px] font-semibold tracking-[0.22em] uppercase ${
-              isDark ? 'text-[#9DA8CF]' : 'text-[#5366A8]'
+              isDark ? 'text-[#C5A36A]' : 'text-[#203D65]'
             }`}
           >
             {eyebrow}
@@ -34,16 +34,16 @@ export function SectionHeading({
         </div>
       )}
       <h2
-        className={`text-3xl leading-[1.16] font-medium sm:text-4xl lg:text-[44px] ${
-          isDark ? 'text-white' : 'text-[#202735]'
+        className={`font-heading text-3xl leading-[1.16] font-semibold sm:text-4xl lg:text-[42px] ${
+          isDark ? 'text-white' : 'text-[#101D35]'
         }`}
       >
         {title}
       </h2>
       {description && (
         <p
-          className={`mt-5 text-base leading-relaxed font-normal sm:text-[17px] ${
-            isDark ? 'text-[#D9D9D9]' : 'text-[#202735]/75'
+          className={`mt-4 text-base leading-relaxed font-normal sm:text-[17px] ${
+            isDark ? 'text-white/80' : 'text-[#101D35]/70'
           }`}
         >
           {description}

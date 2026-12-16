@@ -11,27 +11,25 @@ export function BrandMark({ variant = 'light', showDescriptor = false }: BrandMa
       <div
         className={`relative flex h-10 w-10 shrink-0 items-center justify-center border ${
           isLightText
-            ? 'border-[#9DA8CF]/40 bg-[#202735]'
-            : 'border-[#202735] bg-[#202735]'
+            ? 'border-[#C5A36A]/45 bg-[#101D35]'
+            : 'border-[#101D35] bg-[#101D35]'
         }`}
         aria-hidden="true"
       >
-        <span className="font-[var(--font-heading)] text-lg font-semibold tracking-wider text-white">
-          PP
-        </span>
-        <span className="absolute right-0 bottom-0 h-2 w-2 bg-[#FF5C07]" />
+        <span className="font-display text-lg font-semibold tracking-wider text-white">PP</span>
+        <span className="absolute right-0 bottom-0 h-2 w-2 bg-[#C5A36A]" />
       </div>
       <div className="flex flex-col">
         <span
-          className={`font-[var(--font-heading)] text-base font-semibold tracking-[0.12em] uppercase sm:text-lg ${
-            isLightText ? 'text-white' : 'text-[#202735]'
+          className={`font-heading text-base font-semibold tracking-[0.14em] uppercase sm:text-lg ${
+            isLightText ? 'text-white' : 'text-[#101D35]'
           }`}
         >
           Prime Pitch
         </span>
         <span
           className={`text-[10px] tracking-[0.22em] uppercase ${
-            isLightText ? 'text-[#9DA8CF]' : 'text-[#5366A8]'
+            isLightText ? 'text-[#C5A36A]' : 'text-[#203D65]'
           }`}
         >
           {showDescriptor ? 'Management Consulting | Strategic Advisory | Execution' : 'Consulting'}

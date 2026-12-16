@@ -17,6 +17,13 @@ export interface CaseStudy {
   summary: string;
 }
 
+export interface ClientTestimonial {
+  id: string;
+  quote: string;
+  author: string;
+  role: string;
+}
+
 export const SITE_CONFIG = {
   companyName: 'Prime Pitch Consulting',
   companyNameUpper: 'PRIME PITCH CONSULTING',
@@ -59,7 +66,9 @@ export const CONTACT_CONFIG = {
 export const CREDIBILITY_CONFIG: {
   leadershipProfiles: LeadershipProfile[];
   caseStudies: CaseStudy[];
+  testimonials: ClientTestimonial[];
 } = {
   leadershipProfiles: [],
   caseStudies: [],
+  testimonials: [],
 };

@@ -154,19 +154,19 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
   };
 
   const inputBaseClass =
-    'mt-2 block w-full border bg-white px-4 py-3 text-sm text-[#202735] placeholder-[#7186B8]/70 transition-colors focus:border-[#5366A8] focus:outline-none';
+    'mt-2 block w-full border bg-white px-4 py-3 text-sm text-[#101D35] placeholder-[#203D65]/70 transition-colors focus:border-[#203D65] focus:outline-none';
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
       {status === 'success' && (
         <div
           role="status"
-          className="flex items-start gap-3 border border-[#5366A8] bg-[#5366A8]/5 p-5 text-sm text-[#202735]"
+          className="flex items-start gap-3 border border-[#203D65] bg-[#203D65]/5 p-5 text-sm text-[#101D35]"
         >
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#5366A8]" aria-hidden="true" />
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#203D65]" aria-hidden="true" />
           <div>
-            <p className="font-semibold text-[#202735]">Enquiry Received</p>
-            <p className="mt-1 text-[#202735]/80">
+            <p className="font-semibold text-[#101D35]">Enquiry Received</p>
+            <p className="mt-1 text-[#101D35]/80">
               Thank you for contacting Prime Pitch Consulting. Our team will review your enquiry
               and determine the appropriate next steps.
             </p>
@@ -177,16 +177,16 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
       {(status === 'error' || status === 'unconfigured') && (
         <div
           role="alert"
-          className="flex items-start gap-3 border border-[#FF5C07] bg-[#FF5C07]/5 p-5 text-sm text-[#202735]"
+          className="flex items-start gap-3 border border-[#C5A36A] bg-[#C5A36A]/5 p-5 text-sm text-[#101D35]"
         >
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#FF5C07]" aria-hidden="true" />
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#C5A36A]" aria-hidden="true" />
           <div>
-            <p className="font-semibold text-[#202735]">
+            <p className="font-semibold text-[#101D35]">
               {status === 'unconfigured'
                 ? 'Submission Endpoint Pending Configuration'
                 : 'Submission Unsuccessful'}
             </p>
-            <p className="mt-1 text-[#202735]/80">{serverMessage}</p>
+            <p className="mt-1 text-[#101D35]/80">{serverMessage}</p>
           </div>
         </div>
       )}
@@ -195,9 +195,9 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
         <div>
           <label
             htmlFor="fullName"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#202735] uppercase"
+            className="block text-xs font-semibold tracking-[0.12em] text-[#101D35] uppercase"
           >
-            Full Name <span className="text-[#FF5C07]">*</span>
+            Full Name <span className="text-[#C5A36A]">*</span>
           </label>
           <input
             id="fullName"
@@ -210,10 +210,10 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
             aria-invalid={Boolean(errors.fullName)}
             aria-describedby={errors.fullName ? 'fullName-error' : undefined}
             placeholder="Enter your full name"
-            className={`${inputBaseClass} ${errors.fullName ? 'border-[#FF5C07]' : 'border-[#D9D9D9]'}`}
+            className={`${inputBaseClass} ${errors.fullName ? 'border-[#C5A36A]' : 'border-[#101D35]/15'}`}
           />
           {errors.fullName && (
-            <p id="fullName-error" className="mt-1.5 text-xs text-[#FF5C07]">
+            <p id="fullName-error" className="mt-1.5 text-xs text-[#C5A36A]">
               {errors.fullName}
             </p>
           )}
@@ -222,9 +222,9 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
         <div>
           <label
             htmlFor="businessEmail"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#202735] uppercase"
+            className="block text-xs font-semibold tracking-[0.12em] text-[#101D35] uppercase"
           >
-            Business Email <span className="text-[#FF5C07]">*</span>
+            Business Email <span className="text-[#C5A36A]">*</span>
           </label>
           <input
             id="businessEmail"
@@ -237,10 +237,10 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
             aria-invalid={Boolean(errors.businessEmail)}
             aria-describedby={errors.businessEmail ? 'businessEmail-error' : undefined}
             placeholder="name@organisation.com"
-            className={`${inputBaseClass} ${errors.businessEmail ? 'border-[#FF5C07]' : 'border-[#D9D9D9]'}`}
+            className={`${inputBaseClass} ${errors.businessEmail ? 'border-[#C5A36A]' : 'border-[#101D35]/15'}`}
           />
           {errors.businessEmail && (
-            <p id="businessEmail-error" className="mt-1.5 text-xs text-[#FF5C07]">
+            <p id="businessEmail-error" className="mt-1.5 text-xs text-[#C5A36A]">
               {errors.businessEmail}
             </p>
           )}
@@ -251,9 +251,9 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
         <div>
           <label
             htmlFor="contactNumber"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#202735] uppercase"
+            className="block text-xs font-semibold tracking-[0.12em] text-[#101D35] uppercase"
           >
-            Contact Number <span className="text-[#FF5C07]">*</span>
+            Contact Number <span className="text-[#C5A36A]">*</span>
           </label>
           <input
             id="contactNumber"
@@ -266,10 +266,10 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
             aria-invalid={Boolean(errors.contactNumber)}
             aria-describedby={errors.contactNumber ? 'contactNumber-error' : undefined}
             placeholder="+91 / International format"
-            className={`${inputBaseClass} ${errors.contactNumber ? 'border-[#FF5C07]' : 'border-[#D9D9D9]'}`}
+            className={`${inputBaseClass} ${errors.contactNumber ? 'border-[#C5A36A]' : 'border-[#101D35]/15'}`}
           />
           {errors.contactNumber && (
-            <p id="contactNumber-error" className="mt-1.5 text-xs text-[#FF5C07]">
+            <p id="contactNumber-error" className="mt-1.5 text-xs text-[#C5A36A]">
               {errors.contactNumber}
             </p>
           )}
@@ -278,9 +278,9 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
         <div>
           <label
             htmlFor="company"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#202735] uppercase"
+            className="block text-xs font-semibold tracking-[0.12em] text-[#101D35] uppercase"
           >
-            Company / Organisation <span className="text-[#FF5C07]">*</span>
+            Company / Organisation <span className="text-[#C5A36A]">*</span>
           </label>
           <input
             id="company"
@@ -293,10 +293,10 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
             aria-invalid={Boolean(errors.company)}
             aria-describedby={errors.company ? 'company-error' : undefined}
             placeholder="Organisation name"
-            className={`${inputBaseClass} ${errors.company ? 'border-[#FF5C07]' : 'border-[#D9D9D9]'}`}
+            className={`${inputBaseClass} ${errors.company ? 'border-[#C5A36A]' : 'border-[#101D35]/15'}`}
           />
           {errors.company && (
-            <p id="company-error" className="mt-1.5 text-xs text-[#FF5C07]">
+            <p id="company-error" className="mt-1.5 text-xs text-[#C5A36A]">
               {errors.company}
             </p>
           )}
@@ -307,9 +307,9 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
         <div>
           <label
             htmlFor="designation"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#202735] uppercase"
+            className="block text-xs font-semibold tracking-[0.12em] text-[#101D35] uppercase"
           >
-            Designation <span className="text-[#FF5C07]">*</span>
+            Designation <span className="text-[#C5A36A]">*</span>
           </label>
           <input
             id="designation"
@@ -322,10 +322,10 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
             aria-invalid={Boolean(errors.designation)}
             aria-describedby={errors.designation ? 'designation-error' : undefined}
             placeholder="Your role or title"
-            className={`${inputBaseClass} ${errors.designation ? 'border-[#FF5C07]' : 'border-[#D9D9D9]'}`}
+            className={`${inputBaseClass} ${errors.designation ? 'border-[#C5A36A]' : 'border-[#101D35]/15'}`}
           />
           {errors.designation && (
-            <p id="designation-error" className="mt-1.5 text-xs text-[#FF5C07]">
+            <p id="designation-error" className="mt-1.5 text-xs text-[#C5A36A]">
               {errors.designation}
             </p>
           )}
@@ -334,9 +334,9 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
         <div>
           <label
             htmlFor="areaOfInterest"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#202735] uppercase"
+            className="block text-xs font-semibold tracking-[0.12em] text-[#101D35] uppercase"
           >
-            Area of Interest <span className="text-[#FF5C07]">*</span>
+            Area of Interest <span className="text-[#C5A36A]">*</span>
           </label>
           <select
             id="areaOfInterest"
@@ -346,7 +346,7 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
             onChange={(e) => handleChange('areaOfInterest', e.target.value)}
             aria-invalid={Boolean(errors.areaOfInterest)}
             aria-describedby={errors.areaOfInterest ? 'areaOfInterest-error' : undefined}
-            className={`${inputBaseClass} ${errors.areaOfInterest ? 'border-[#FF5C07]' : 'border-[#D9D9D9]'}`}
+            className={`${inputBaseClass} ${errors.areaOfInterest ? 'border-[#C5A36A]' : 'border-[#101D35]/15'}`}
           >
             <option value="">Select an area of interest</option>
             {AREA_OF_INTEREST_OPTIONS.map((option) => (
@@ -356,7 +356,7 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
             ))}
           </select>
           {errors.areaOfInterest && (
-            <p id="areaOfInterest-error" className="mt-1.5 text-xs text-[#FF5C07]">
+            <p id="areaOfInterest-error" className="mt-1.5 text-xs text-[#C5A36A]">
               {errors.areaOfInterest}
             </p>
           )}
@@ -366,9 +366,9 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
       <div>
         <label
           htmlFor="requirementDescription"
-          className="block text-xs font-semibold tracking-[0.12em] text-[#202735] uppercase"
+          className="block text-xs font-semibold tracking-[0.12em] text-[#101D35] uppercase"
         >
-          Brief Description of Requirement <span className="text-[#FF5C07]">*</span>
+          Brief Description of Requirement <span className="text-[#C5A36A]">*</span>
         </label>
         <textarea
           id="requirementDescription"
@@ -383,11 +383,11 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
           }
           placeholder="Share a brief overview of your business objectives, timeline or key challenges..."
           className={`${inputBaseClass} resize-y ${
-            errors.requirementDescription ? 'border-[#FF5C07]' : 'border-[#D9D9D9]'
+            errors.requirementDescription ? 'border-[#C5A36A]' : 'border-[#101D35]/15'
           }`}
         />
         {errors.requirementDescription && (
-          <p id="requirementDescription-error" className="mt-1.5 text-xs text-[#FF5C07]">
+          <p id="requirementDescription-error" className="mt-1.5 text-xs text-[#C5A36A]">
             {errors.requirementDescription}
           </p>
         )}
@@ -424,8 +424,8 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
         )}
       </div>
 
-      <div className="flex items-center gap-2.5 border-t border-[#D9D9D9] pt-5 text-xs text-[#5366A8]">
-        <Shield className="h-4 w-4 shrink-0 text-[#5366A8]" aria-hidden="true" />
+      <div className="flex items-center gap-2.5 border-t border-[#101D35]/15 pt-5 text-xs text-[#203D65]">
+        <Shield className="h-4 w-4 shrink-0 text-[#203D65]" aria-hidden="true" />
         <span>{SITE_CONFIG.confidentialityStatement}</span>
       </div>
     </form>

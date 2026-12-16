@@ -40,19 +40,19 @@ type ButtonProps = ButtonAsLink | ButtonAsExternal | ButtonAsButton;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#FF5C07] text-white border border-[#FF5C07] hover:bg-[#e55000] hover:border-[#e55000]',
+    'bg-[#C5A36A] text-[#101D35] border border-[#C5A36A] hover:bg-[#b59258] hover:border-[#b59258]',
   secondary:
-    'bg-[#202735] text-white border border-[#202735] hover:bg-[#2d374b] hover:border-[#2d374b]',
+    'bg-[#101D35] text-white border border-[#101D35] hover:bg-[#203D65] hover:border-[#203D65]',
   'outline-light':
-    'bg-transparent text-white border border-[#9DA8CF]/60 hover:border-white hover:bg-white/5',
+    'bg-transparent text-white border border-white/40 hover:border-[#C5A36A] hover:text-[#C5A36A]',
   'outline-dark':
-    'bg-transparent text-[#202735] border border-[#202735] hover:bg-[#202735] hover:text-white',
+    'bg-transparent text-[#101D35] border border-[#101D35]/30 hover:border-[#101D35] hover:bg-[#101D35] hover:text-white',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'px-4 py-2 text-xs tracking-[0.08em]',
-  md: 'px-6 py-3 text-sm tracking-[0.06em]',
-  lg: 'px-7 py-3.5 text-sm tracking-[0.08em]',
+  sm: 'px-4 py-2 text-[11px] tracking-[0.12em]',
+  md: 'px-6 py-3 text-xs tracking-[0.12em]',
+  lg: 'px-7 py-3.5 text-xs tracking-[0.14em]',
 };
 
 export function Button({
@@ -64,7 +64,7 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const classes = [
-    'inline-flex items-center justify-center gap-2 font-medium uppercase transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+    'inline-flex items-center justify-center gap-2 font-semibold uppercase transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     fullWidth ? 'w-full' : '',
