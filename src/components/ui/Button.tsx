@@ -40,13 +40,13 @@ type ButtonProps = ButtonAsLink | ButtonAsExternal | ButtonAsButton;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#C5A36A] text-[#101D35] border border-[#C5A36A] hover:bg-[#b59258] hover:border-[#b59258]',
+    'bg-[#FF5C07] text-white border border-[#FF5C07] hover:bg-[#e55000] hover:border-[#e55000]',
   secondary:
-    'bg-[#101D35] text-white border border-[#101D35] hover:bg-[#203D65] hover:border-[#203D65]',
+    'bg-[#202735] text-white border border-[#202735] hover:bg-[#5366A8] hover:border-[#5366A8]',
   'outline-light':
-    'bg-transparent text-white border border-white/40 hover:border-[#C5A36A] hover:text-[#C5A36A]',
+    'bg-transparent text-white border border-white/40 hover:border-[#FF5C07] hover:text-[#FF5C07]',
   'outline-dark':
-    'bg-transparent text-[#101D35] border border-[#101D35]/30 hover:border-[#101D35] hover:bg-[#101D35] hover:text-white',
+    'bg-transparent text-[#202735] border border-[#202735]/30 hover:border-[#202735] hover:bg-[#202735] hover:text-white',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

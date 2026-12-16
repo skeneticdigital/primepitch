@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-navy: #101D35;
-  --color-brand-blue: #203D65;
-  --color-brand-gold: #C5A36A;
-  --color-brand-warm: #F5F4F0;
+  --color-brand-navy: #202735;
+  --color-brand-blue: #5366A8;
+  --color-brand-gold: #FF5C07;
+  --color-brand-warm: #F4F5F8;
   --color-brand-white: #FFFFFF;
 
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;

@@ -24,14 +24,14 @@ export function CtaSection({
   secondaryTo,
 }: CtaSectionProps) {
   return (
-    <section className="bg-architectural-grid relative overflow-hidden border-t border-[#C5A36A]/25 bg-[#203D65] py-20 text-white lg:py-24">
+    <section className="bg-architectural-grid relative overflow-hidden border-t border-[#FF5C07]/25 bg-[#5366A8] py-20 text-white lg:py-24">
       <GeometricWaveBg variant="dark" position="full" />
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid items-end gap-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <div className="mb-4 flex items-center gap-3">
-              <span className="h-[2px] w-8 bg-[#C5A36A]" aria-hidden="true" />
-              <span className="text-[11px] font-semibold tracking-[0.22em] text-[#C5A36A] uppercase">
+              <span className="h-[2px] w-8 bg-[#FF5C07]" aria-hidden="true" />
+              <span className="text-[11px] font-semibold tracking-[0.22em] text-[#FF5C07] uppercase">
                 {eyebrow}
               </span>
             </div>

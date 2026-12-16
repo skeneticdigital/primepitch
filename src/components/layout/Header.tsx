@@ -11,7 +11,7 @@ export function Header() {
   const consultationHref = CONTACT_CONFIG.consultationBookingUrl || undefined;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#101D35]/95 text-white backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#202735]/95 text-white backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
         <Link
           to="/"
@@ -39,7 +39,7 @@ export function Header() {
                 <>
                   {item.label}
                   <span
-                    className={`absolute right-0 bottom-0 left-0 h-[2px] origin-left bg-[#C5A36A] transition-transform duration-200 ${
+                    className={`absolute right-0 bottom-0 left-0 h-[2px] origin-left bg-[#FF5C07] transition-transform duration-200 ${
                       isActive ? 'scale-x-100' : 'scale-x-0'
                     }`}
                     aria-hidden="true"
@@ -72,7 +72,7 @@ export function Header() {
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-10 w-10 items-center justify-center border border-white/25 text-white transition-colors hover:border-[#C5A36A] lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center border border-white/25 text-white transition-colors hover:border-[#FF5C07] lg:hidden"
         >
           {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -82,7 +82,7 @@ export function Header() {
       {mobileMenuOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-white/10 bg-[#101D35] px-6 py-6 lg:hidden"
+          className="border-t border-white/10 bg-[#202735] px-6 py-6 lg:hidden"
         >
           <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
             {NAV_ITEMS.map((item) => (
@@ -94,8 +94,8 @@ export function Header() {
                 className={({ isActive }) =>
                   `border-l-2 px-4 py-3 text-xs font-medium tracking-[0.1em] uppercase transition-colors ${
                     isActive
-                      ? 'border-[#C5A36A] bg-white/5 text-white'
-                      : 'border-transparent text-white/75 hover:border-[#C5A36A]/50 hover:text-white'
+                      ? 'border-[#FF5C07] bg-white/5 text-white'
+                      : 'border-transparent text-white/75 hover:border-[#FF5C07]/50 hover:text-white'
                   }`
                 }
               >

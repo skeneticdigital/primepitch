@@ -17,17 +17,17 @@ export function InsightDetailPage() {
     return (
       <section className="bg-white py-24">
         <div className="mx-auto max-w-3xl px-6 text-center lg:px-8">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#C5A36A] uppercase">
+          <p className="text-xs font-semibold tracking-[0.2em] text-[#FF5C07] uppercase">
             Insights
           </p>
-          <h1 className="mt-3 text-3xl font-semibold text-[#101D35]">Article Not Found</h1>
-          <p className="mt-4 text-sm text-[#101D35]/80">
+          <h1 className="mt-3 text-3xl font-semibold text-[#202735]">Article Not Found</h1>
+          <p className="mt-4 text-sm text-[#202735]/80">
             The requested publication is not available. Please return to the Insights overview.
           </p>
           <div className="mt-8">
             <Link
               to="/insights"
-              className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#203D65] uppercase hover:text-[#C5A36A]"
+              className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#5366A8] uppercase hover:text-[#FF5C07]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Back to Insights</span>
@@ -44,17 +44,17 @@ export function InsightDetailPage() {
   return (
     <>
       <article>
-        <header className="bg-architectural-grid bg-[#101D35] py-20 text-white">
+        <header className="bg-architectural-grid bg-[#202735] py-20 text-white">
           <div className="mx-auto max-w-4xl px-6 lg:px-8">
             <Link
               to="/insights"
-              className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#C5A36A] uppercase hover:text-white"
+              className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#FF5C07] uppercase hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to Insights</span>
             </Link>
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-[#C5A36A]">
-              <span className="font-semibold tracking-[0.16em] text-[#C5A36A] uppercase">
+            <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-[#FF5C07]">
+              <span className="font-semibold tracking-[0.16em] text-[#FF5C07] uppercase">
                 {categoryTitle}
               </span>
               <span aria-hidden="true">•</span>
@@ -73,7 +73,7 @@ export function InsightDetailPage() {
         </header>
 
         <div className="bg-white py-16 lg:py-20">
-          <div className="mx-auto max-w-3xl space-y-6 px-6 text-base leading-relaxed text-[#101D35]/90 lg:px-8">
+          <div className="mx-auto max-w-3xl space-y-6 px-6 text-base leading-relaxed text-[#202735]/90 lg:px-8">
             {article.body.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
