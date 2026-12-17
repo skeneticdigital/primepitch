@@ -1,7 +1,6 @@
-import { ArrowRight, ArrowUpRight, Lock } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { CONTACT_CONFIG, CREDIBILITY_CONFIG, SITE_CONFIG } from '../config/siteConfig';
-import { WORKING_STAGES } from '../data/howWeWork';
+import { CONTACT_CONFIG, SITE_CONFIG } from '../config/siteConfig';
 import { INDUSTRY_ENVIRONMENTS } from '../data/industries';
 import { INSIGHT_CATEGORIES } from '../data/insights';
 import { CORPORATE_MEDIA } from '../data/media';
@@ -13,8 +12,9 @@ import { CtaSection } from '../components/ui/CtaSection';
 import { GeometricWaveBg } from '../components/ui/GeometricWaveBg';
 import { Reveal } from '../components/ui/Reveal';
 import { SectionHeading } from '../components/ui/SectionHeading';
+import { TestimonialsSection } from '../components/ui/TestimonialsSection';
 
-const VERIFIED_METRICS = [
+const IMPACT_METRICS = [
   {
     value: 9,
     label: 'Specialist Practices',
@@ -37,29 +37,6 @@ const VERIFIED_METRICS = [
   },
 ];
 
-const ADVANTAGES = [
-  {
-    number: '01',
-    title: 'Senior-Led Engagement',
-    description: 'Direct involvement of experienced operators and domain specialists.',
-  },
-  {
-    number: '02',
-    title: 'Integrated Expertise',
-    description: 'Specialist capabilities coordinated to address interconnected business requirements.',
-  },
-  {
-    number: '03',
-    title: 'Execution Accountability',
-    description: 'Defined milestones, structured governance and measurable outcomes.',
-  },
-  {
-    number: '04',
-    title: 'Confidential Engagements',
-    description: 'Professional discretion, transparency and aligned business objectives.',
-  },
-];
-
 export function HomePage() {
   usePageMeta(
     'Management Consulting | Strategic Advisory | Execution',
@@ -70,7 +47,7 @@ export function HomePage() {
 
   return (
     <>
-      {/* 1. Premium Full-Width Photographic Hero Section */}
+      {/* 1. Strong Hero Section */}
       <section className="relative flex min-h-[82vh] items-center overflow-hidden bg-[#202735] text-white">
         <img
           src={CORPORATE_MEDIA.heroBoardroom.url}
@@ -126,14 +103,14 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. About Prime Pitch */}
+      {/* 2. Company Introduction */}
       <section className="relative overflow-hidden border-b border-[#202735]/10 bg-[#FFFFFF] py-24 lg:py-28">
         <GeometricWaveBg variant="light" position="top-right" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid items-center gap-14 lg:grid-cols-12">
             <Reveal className="lg:col-span-6">
               <SectionHeading
-                eyebrow="About Prime Pitch"
+                eyebrow="Company Introduction"
                 title="Business Challenges Are Connected. So Should Be the Solutions."
               />
               <p className="mt-6 text-base leading-relaxed text-[#202735]/80 sm:text-lg">
@@ -182,13 +159,13 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. Our Expertise */}
+      {/* 3. Services / Expertise */}
       <section className="relative overflow-hidden bg-[#F4F5F8] py-24 lg:py-28">
         <GeometricWaveBg variant="light" position="left" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-8 border-b border-[#202735]/15 pb-10 lg:flex-row lg:items-end">
             <SectionHeading
-              eyebrow="Our Expertise"
+              eyebrow="Services & Expertise"
               title="A Connected Approach to Complex Business Requirements"
               description="Nine specialist practices spanning the essential dimensions of modern business."
             />
@@ -249,13 +226,13 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. Industries We Serve */}
+      {/* 4. Industry Expertise */}
       <section className="relative overflow-hidden border-t border-[#202735]/10 bg-[#FFFFFF] py-24 lg:py-28">
         <GeometricWaveBg variant="light" position="top-right" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeading
-              eyebrow="Industries We Serve"
+              eyebrow="Industry Expertise"
               title="Supporting Decisions That Shape Business Futures"
               description="We work with organisations and decision-makers navigating complex requirements, strategic transitions and growth opportunities."
             />
@@ -289,7 +266,10 @@ export function HomePage() {
 
             <div className="divide-y divide-[#202735]/10 border-y border-[#202735] lg:col-span-7">
               {INDUSTRY_ENVIRONMENTS.map((industry) => (
-                <div key={industry.id} className="grid gap-3 py-5 sm:grid-cols-12 sm:items-baseline">
+                <div
+                  key={industry.id}
+                  className="grid gap-3 py-5 sm:grid-cols-12 sm:items-baseline"
+                >
                   <div className="flex items-baseline gap-4 sm:col-span-5">
                     <span className="font-display text-lg text-[#FF5C07]">{industry.number}</span>
                     <h3 className="font-heading text-base font-semibold text-[#202735]">
@@ -304,146 +284,38 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. Our Approach — Diagnose, Architect, Execute */}
-      <section className="relative overflow-hidden bg-[#202735] py-24 text-white lg:py-28">
-        <GeometricWaveBg variant="dark" position="full" />
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <SectionHeading
-              theme="dark"
-              eyebrow="Our Approach"
-              title="Diagnose. Architect. Execute."
-              description="Effective consulting requires a clear understanding of the challenge, the right specialist expertise and disciplined execution."
-            />
-            <Button to="/how-we-work" variant="outline-light" size="sm">
-              <span>Explore Our Process</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
-          </div>
-
-          <div className="mt-14 grid gap-8 border-t border-white/15 pt-12 lg:grid-cols-3">
-            {WORKING_STAGES.map((stage, idx) => (
-              <Reveal key={stage.number} delayMs={idx * 90}>
-                <div className="flex h-full flex-col border border-white/10 bg-[#5366A8]/40 p-8">
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-[11px] font-semibold tracking-[0.22em] text-[#FF5C07] uppercase">
-                      {stage.number}
-                    </span>
-                    <span className="font-display text-3xl text-white/25">0{idx + 1}</span>
-                  </div>
-                  <h3 className="mt-3 font-heading text-xl font-semibold text-white">
-                    {stage.label}
-                  </h3>
-                  <p className="mt-2 font-display text-lg italic text-white/85">{stage.heading}</p>
-                  <ul className="mt-6 space-y-2 border-t border-white/10 pt-5 text-sm text-white/75">
-                    {stage.activities.map((act) => (
-                      <li key={act} className="flex items-center gap-2.5">
-                        <span className="h-1.5 w-1.5 bg-[#FF5C07]" aria-hidden="true" />
-                        <span>{act}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Our Impact — Verified Structural Metrics */}
-      <section className="border-b border-[#202735]/10 bg-[#F4F5F8] py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Practice Architecture"
-            title="Structured for Integrated Advisory & Execution"
-          />
-
-          <div className="mt-12 grid gap-8 border-t border-[#202735]/20 pt-10 sm:grid-cols-2 lg:grid-cols-4">
-            {VERIFIED_METRICS.map((metric) => (
-              <div key={metric.label}>
-                <p className="font-display text-5xl font-medium text-[#202735]">
-                  <CountUpNumber target={metric.value} prefix="0" />
-                </p>
-                <h3 className="mt-3 font-heading text-base font-semibold text-[#5366A8]">
-                  {metric.label}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#202735]/70">{metric.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Featured Case Studies (Configurable — No Fabricated Credentials) */}
-      <section className="relative overflow-hidden border-b border-[#202735]/10 bg-[#FFFFFF] py-24 lg:py-28">
-        <GeometricWaveBg variant="light" position="top-right" />
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Mandate Credentials"
-            title="Featured Case Studies"
-            description="Selected client engagements and project outcomes published upon client approval."
-          />
-
-          {CREDIBILITY_CONFIG.caseStudies.length > 0 ? (
-            <div className="mt-12 grid gap-8 md:grid-cols-3">
-              {CREDIBILITY_CONFIG.caseStudies.map((study) => (
-                <article key={study.id} className="border border-[#202735]/15 bg-[#F4F5F8] p-8">
-                  <span className="text-[11px] font-semibold tracking-[0.2em] text-[#FF5C07] uppercase">
-                    {study.sector}
-                  </span>
-                  <h3 className="mt-3 font-heading text-xl font-semibold text-[#202735]">
-                    {study.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#202735]/75">{study.summary}</p>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="mt-12 grid items-center gap-8 border border-[#202735]/15 bg-[#F4F5F8] p-8 sm:p-10 lg:grid-cols-12">
-              <div className="lg:col-span-8">
-                <div className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] text-[#5366A8] uppercase">
-                  <Lock className="h-4 w-4 text-[#FF5C07]" aria-hidden="true" />
-                  <span>Confidential Engagement Policy</span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-[#202735]/80 sm:text-base">
-                  Consistent with our commitment to professional discretion, verified case studies
-                  and mandate credentials are published only with explicit client authorisation or
-                  shared directly during executive discussions.
-                </p>
-              </div>
-              <div className="flex lg:col-span-4 lg:justify-end">
-                <Button to="/contact" variant="outline-dark" size="md">
-                  <span>Request a Confidential Briefing</span>
-                </Button>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 8. Insights & Perspectives */}
-      <section className="border-b border-[#202735]/10 bg-[#F4F5F8] py-24 lg:py-28">
+      {/* 5. Insights / Latest Thinking */}
+      <section className="border-t border-[#202735]/10 bg-[#F4F5F8] py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeading
-              eyebrow="Insights & Perspectives"
+              eyebrow="Insights & Latest Thinking"
               title="Perspectives for a Changing Business Landscape"
               description="Business decisions are shaped by evolving markets, emerging technologies, capital dynamics and operational challenges."
             />
-            <Link
-              to="/insights"
-              className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#5366A8] uppercase hover:text-[#FF5C07]"
-            >
-              <span>Explore Insights</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="flex items-center gap-6">
+              <Link
+                to="/blogs"
+                className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#5366A8] uppercase hover:text-[#FF5C07]"
+              >
+                <span>Read Blogs</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/insights"
+                className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#202735] uppercase hover:text-[#FF5C07]"
+              >
+                <span>All Insights</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
 
           <div className="mt-12 grid gap-px bg-[#202735]/10 sm:grid-cols-2 lg:grid-cols-5">
             {INSIGHT_CATEGORIES.map((category) => (
               <Link
                 key={category.id}
-                to="/insights"
+                to="/blogs"
                 className="group flex flex-col justify-between bg-white p-7 transition-colors hover:bg-[#202735] hover:text-white"
               >
                 <div>
@@ -456,7 +328,7 @@ export function HomePage() {
                   </p>
                 </div>
                 <span className="mt-6 inline-flex items-center gap-1 text-[11px] font-semibold tracking-[0.14em] text-[#5366A8] uppercase group-hover:text-[#FF5C07]">
-                  <span>View Theme</span>
+                  <span>Explore Theme</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
@@ -465,80 +337,42 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 9. Leadership & Our People + The Prime Pitch Advantage */}
-      <section className="relative overflow-hidden border-b border-[#202735]/10 bg-[#FFFFFF] py-24 lg:py-28">
-        <GeometricWaveBg variant="light" position="full" />
+      {/* 6. Client Impact / Success Stories */}
+      <section className="relative overflow-hidden bg-[#202735] py-20 text-white lg:py-24">
+        <GeometricWaveBg variant="dark" position="full" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-center gap-14 lg:grid-cols-12">
-            <div className="group overflow-hidden bg-[#202735] lg:col-span-5">
-              <img
-                src={CORPORATE_MEDIA.leadershipTeam.url}
-                alt={CORPORATE_MEDIA.leadershipTeam.alt}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
-            </div>
-            <div className="lg:col-span-7">
-              <SectionHeading
-                eyebrow="Leadership & Our People"
-                title="Beyond Conventional Advisory. Towards Connected Execution."
-                description="The value of consulting lies in its ability to translate strategic direction into tangible business progress."
-              />
-              <div className="mt-10 grid gap-6 sm:grid-cols-2">
-                {ADVANTAGES.map((item) => (
-                  <div key={item.number} className="border-t border-[#202735]/20 pt-5">
-                    <span className="font-display text-2xl text-[#FF5C07]">{item.number}</span>
-                    <h3 className="mt-2 font-heading text-base font-semibold text-[#202735]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#202735]/70">
-                      {item.description}
-                    </p>
-                  </div>
-                ))}
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              theme="dark"
+              eyebrow="Client Impact"
+              title="Structured for Integrated Advisory & Measurable Execution"
+              description="Our Approach: Diagnose → Architect → Execute."
+            />
+            <Button to="/how-we-work" variant="outline-light" size="sm">
+              <span>How We Work</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </div>
+
+          <div className="mt-12 grid gap-8 border-t border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+            {IMPACT_METRICS.map((metric) => (
+              <div key={metric.label}>
+                <p className="font-display text-5xl font-medium text-[#FF5C07]">
+                  <CountUpNumber target={metric.value} prefix="0" />
+                </p>
+                <h3 className="mt-3 font-heading text-base font-semibold text-white">
+                  {metric.label}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/75">{metric.detail}</p>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 10. Client Testimonials / Discretion Commitment (Configurable) */}
-      <section className="bg-[#F4F5F8] py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          {CREDIBILITY_CONFIG.testimonials.length > 0 ? (
-            <>
-              <SectionHeading eyebrow="Client Perspectives" title="Client Testimonials" />
-              <div className="mt-12 grid gap-8 md:grid-cols-3">
-                {CREDIBILITY_CONFIG.testimonials.map((t) => (
-                  <blockquote key={t.id} className="border-t-2 border-[#FF5C07] bg-white p-8">
-                    <p className="font-display text-lg italic text-[#202735]">
-                      &ldquo;{t.quote}&rdquo;
-                    </p>
-                    <footer className="mt-6 text-xs font-semibold tracking-[0.12em] text-[#5366A8] uppercase">
-                      {t.author} — {t.role}
-                    </footer>
-                  </blockquote>
-                ))}
-              </div>
-            </>
-          ) : (
-            <div className="mx-auto max-w-3xl text-center">
-              <span className="text-[11px] font-semibold tracking-[0.24em] text-[#FF5C07] uppercase">
-                Client Trust & Discretion
-              </span>
-              <p className="mt-4 font-display text-2xl leading-snug italic text-[#202735] sm:text-3xl">
-                &ldquo;Professional discretion, transparency and aligned business objectives remain
-                central to every client relationship.&rdquo;
-              </p>
-              <p className="mt-4 text-xs tracking-[0.14em] text-[#5366A8] uppercase">
-                Prime Pitch Consulting — Engagement Standard
-              </p>
-            </div>
-          )}
-        </div>
-      </section>
+      <TestimonialsSection />
 
-      {/* 11. Contact / Let's Talk */}
+      {/* 7. Contact / Engagement CTA */}
       <CtaSection
         eyebrow="Let's Talk"
         heading="Every Significant Business Move Deserves the Right Perspective."

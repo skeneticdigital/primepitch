@@ -60,6 +60,20 @@ export const CONTACT_CONFIG = {
 } as const;
 
 /**
+ * Verified social media profile URLs.
+ * Populate via environment variables (.env) once official profiles are approved.
+ * Only platforms with verified URLs are rendered in the footer.
+ */
+export const SOCIAL_CONFIG = {
+  linkedin: (import.meta.env.VITE_SOCIAL_LINKEDIN as string | undefined)?.trim() || '',
+  twitter: (import.meta.env.VITE_SOCIAL_X as string | undefined)?.trim() || '',
+  instagram: (import.meta.env.VITE_SOCIAL_INSTAGRAM as string | undefined)?.trim() || '',
+  facebook: (import.meta.env.VITE_SOCIAL_FACEBOOK as string | undefined)?.trim() || '',
+  youtube: (import.meta.env.VITE_SOCIAL_YOUTUBE as string | undefined)?.trim() || '',
+  whatsapp: (import.meta.env.VITE_SOCIAL_WHATSAPP as string | undefined)?.trim() || '',
+} as const;
+
+/**
  * Pre-launch configurable credibility sections.
  * Leave empty until verified leadership profiles and approved case studies are supplied.
  */

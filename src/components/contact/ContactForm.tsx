@@ -1,8 +1,18 @@
 import { useState, type FormEvent } from 'react';
-import { AlertCircle, CheckCircle2, Loader2, Shield } from 'lucide-react';
+import {
+  AlertCircle,
+  Briefcase,
+  Building2,
+  CheckCircle2,
+  ChevronsRight,
+  Loader2,
+  Mail,
+  Phone,
+  Shield,
+  User,
+} from 'lucide-react';
 import { CONTACT_CONFIG, SITE_CONFIG } from '../../config/siteConfig';
 import { AREA_OF_INTEREST_OPTIONS } from '../../data/services';
-import { Button } from '../ui/Button';
 
 interface FormValues {
   fullName: string;
@@ -50,31 +60,25 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
     if (!data.fullName.trim()) {
       nextErrors.fullName = 'Please enter your full name.';
     }
-
     if (!data.businessEmail.trim()) {
       nextErrors.businessEmail = 'Please enter your business email address.';
     } else if (!EMAIL_REGEX.test(data.businessEmail.trim())) {
       nextErrors.businessEmail = 'Please enter a valid business email address.';
     }
-
     if (!data.contactNumber.trim()) {
       nextErrors.contactNumber = 'Please enter your contact number.';
     } else if (!PHONE_REGEX.test(data.contactNumber.trim())) {
       nextErrors.contactNumber = 'Please enter a valid phone number (7–20 digits).';
     }
-
     if (!data.company.trim()) {
       nextErrors.company = 'Please enter your company or organisation name.';
     }
-
     if (!data.designation.trim()) {
       nextErrors.designation = 'Please enter your designation.';
     }
-
     if (!data.areaOfInterest) {
       nextErrors.areaOfInterest = 'Please select an area of interest.';
     }
-
     if (!data.requirementDescription.trim()) {
       nextErrors.requirementDescription = 'Please provide a brief description of your requirement.';
     } else if (data.requirementDescription.trim().length < 20) {
@@ -153,20 +157,22 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
     }
   };
 
-  const inputBaseClass =
-    'mt-2 block w-full border bg-white px-4 py-3 text-sm text-[#202735] placeholder-[#5366A8]/70 transition-colors focus:border-[#5366A8] focus:outline-none';
+  const inputClass = (hasError: boolean) =>
+    `block w-full rounded-lg border bg-white py-3 pr-4 pl-10 text-sm text-[#202735] placeholder-[#202735]/40 transition-colors focus:border-[#5366A8] focus:outline-none ${
+      hasError ? 'border-[#FF5C07]' : 'border-[#202735]/20'
+    }`;
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-6">
+    <form onSubmit={handleSubmit} noValidate className="space-y-5">
       {status === 'success' && (
         <div
           role="status"
-          className="flex items-start gap-3 border border-[#5366A8] bg-[#5366A8]/5 p-5 text-sm text-[#202735]"
+          className="flex items-start gap-3 rounded-lg border border-[#5366A8] bg-[#5366A8]/5 p-4 text-sm text-[#202735]"
         >
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#5366A8]" aria-hidden="true" />
           <div>
-            <p className="font-semibold text-[#202735]">Enquiry Received</p>
-            <p className="mt-1 text-[#202735]/80">
+            <p className="font-semibold">Enquiry Received</p>
+            <p className="mt-1 text-xs text-[#202735]/80">
               Thank you for contacting Prime Pitch Consulting. Our team will review your enquiry
               and determine the appropriate next steps.
             </p>
@@ -177,165 +183,159 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
       {(status === 'error' || status === 'unconfigured') && (
         <div
           role="alert"
-          className="flex items-start gap-3 border border-[#FF5C07] bg-[#FF5C07]/5 p-5 text-sm text-[#202735]"
+          className="flex items-start gap-3 rounded-lg border border-[#FF5C07] bg-[#FF5C07]/5 p-4 text-sm text-[#202735]"
         >
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#FF5C07]" aria-hidden="true" />
           <div>
-            <p className="font-semibold text-[#202735]">
+            <p className="font-semibold">
               {status === 'unconfigured'
                 ? 'Submission Endpoint Pending Configuration'
                 : 'Submission Unsuccessful'}
             </p>
-            <p className="mt-1 text-[#202735]/80">{serverMessage}</p>
+            <p className="mt-1 text-xs text-[#202735]/80">{serverMessage}</p>
           </div>
         </div>
       )}
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
+        {/* Full Name */}
         <div>
-          <label
-            htmlFor="fullName"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#202735] uppercase"
-          >
+          <label htmlFor="fullName" className="block text-xs font-medium text-[#202735]">
             Full Name <span className="text-[#FF5C07]">*</span>
           </label>
-          <input
-            id="fullName"
-            name="fullName"
-            type="text"
-            autoComplete="name"
-            required
-            value={values.fullName}
-            onChange={(e) => handleChange('fullName', e.target.value)}
-            aria-invalid={Boolean(errors.fullName)}
-            aria-describedby={errors.fullName ? 'fullName-error' : undefined}
-            placeholder="Enter your full name"
-            className={`${inputBaseClass} ${errors.fullName ? 'border-[#FF5C07]' : 'border-[#202735]/15'}`}
-          />
-          {errors.fullName && (
-            <p id="fullName-error" className="mt-1.5 text-xs text-[#FF5C07]">
-              {errors.fullName}
-            </p>
-          )}
+          <div className="relative mt-1.5">
+            <User
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#202735]/40"
+              aria-hidden="true"
+            />
+            <input
+              id="fullName"
+              name="fullName"
+              type="text"
+              autoComplete="name"
+              required
+              value={values.fullName}
+              onChange={(e) => handleChange('fullName', e.target.value)}
+              placeholder="Your full name"
+              className={inputClass(Boolean(errors.fullName))}
+            />
+          </div>
+          {errors.fullName && <p className="mt-1 text-xs text-[#FF5C07]">{errors.fullName}</p>}
         </div>
 
+        {/* Business Email */}
         <div>
-          <label
-            htmlFor="businessEmail"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#202735] uppercase"
-          >
+          <label htmlFor="businessEmail" className="block text-xs font-medium text-[#202735]">
             Business Email <span className="text-[#FF5C07]">*</span>
           </label>
-          <input
-            id="businessEmail"
-            name="businessEmail"
-            type="email"
-            autoComplete="email"
-            required
-            value={values.businessEmail}
-            onChange={(e) => handleChange('businessEmail', e.target.value)}
-            aria-invalid={Boolean(errors.businessEmail)}
-            aria-describedby={errors.businessEmail ? 'businessEmail-error' : undefined}
-            placeholder="name@organisation.com"
-            className={`${inputBaseClass} ${errors.businessEmail ? 'border-[#FF5C07]' : 'border-[#202735]/15'}`}
-          />
+          <div className="relative mt-1.5">
+            <Mail
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#202735]/40"
+              aria-hidden="true"
+            />
+            <input
+              id="businessEmail"
+              name="businessEmail"
+              type="email"
+              autoComplete="email"
+              required
+              value={values.businessEmail}
+              onChange={(e) => handleChange('businessEmail', e.target.value)}
+              placeholder="name@organisation.com"
+              className={inputClass(Boolean(errors.businessEmail))}
+            />
+          </div>
           {errors.businessEmail && (
-            <p id="businessEmail-error" className="mt-1.5 text-xs text-[#FF5C07]">
-              {errors.businessEmail}
-            </p>
+            <p className="mt-1 text-xs text-[#FF5C07]">{errors.businessEmail}</p>
           )}
         </div>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
+        {/* Phone Number */}
         <div>
-          <label
-            htmlFor="contactNumber"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#202735] uppercase"
-          >
-            Contact Number <span className="text-[#FF5C07]">*</span>
+          <label htmlFor="contactNumber" className="block text-xs font-medium text-[#202735]">
+            Phone Number <span className="text-[#FF5C07]">*</span>
           </label>
-          <input
-            id="contactNumber"
-            name="contactNumber"
-            type="tel"
-            autoComplete="tel"
-            required
-            value={values.contactNumber}
-            onChange={(e) => handleChange('contactNumber', e.target.value)}
-            aria-invalid={Boolean(errors.contactNumber)}
-            aria-describedby={errors.contactNumber ? 'contactNumber-error' : undefined}
-            placeholder="+91 / International format"
-            className={`${inputBaseClass} ${errors.contactNumber ? 'border-[#FF5C07]' : 'border-[#202735]/15'}`}
-          />
+          <div className="relative mt-1.5">
+            <Phone
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#202735]/40"
+              aria-hidden="true"
+            />
+            <input
+              id="contactNumber"
+              name="contactNumber"
+              type="tel"
+              autoComplete="tel"
+              required
+              value={values.contactNumber}
+              onChange={(e) => handleChange('contactNumber', e.target.value)}
+              placeholder="+91 00000 00000"
+              className={inputClass(Boolean(errors.contactNumber))}
+            />
+          </div>
           {errors.contactNumber && (
-            <p id="contactNumber-error" className="mt-1.5 text-xs text-[#FF5C07]">
-              {errors.contactNumber}
-            </p>
+            <p className="mt-1 text-xs text-[#FF5C07]">{errors.contactNumber}</p>
           )}
         </div>
 
+        {/* Company / Organisation */}
         <div>
-          <label
-            htmlFor="company"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#202735] uppercase"
-          >
+          <label htmlFor="company" className="block text-xs font-medium text-[#202735]">
             Company / Organisation <span className="text-[#FF5C07]">*</span>
           </label>
-          <input
-            id="company"
-            name="company"
-            type="text"
-            autoComplete="organization"
-            required
-            value={values.company}
-            onChange={(e) => handleChange('company', e.target.value)}
-            aria-invalid={Boolean(errors.company)}
-            aria-describedby={errors.company ? 'company-error' : undefined}
-            placeholder="Organisation name"
-            className={`${inputBaseClass} ${errors.company ? 'border-[#FF5C07]' : 'border-[#202735]/15'}`}
-          />
-          {errors.company && (
-            <p id="company-error" className="mt-1.5 text-xs text-[#FF5C07]">
-              {errors.company}
-            </p>
-          )}
+          <div className="relative mt-1.5">
+            <Building2
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#202735]/40"
+              aria-hidden="true"
+            />
+            <input
+              id="company"
+              name="company"
+              type="text"
+              autoComplete="organization"
+              required
+              value={values.company}
+              onChange={(e) => handleChange('company', e.target.value)}
+              placeholder="Organisation name"
+              className={inputClass(Boolean(errors.company))}
+            />
+          </div>
+          {errors.company && <p className="mt-1 text-xs text-[#FF5C07]">{errors.company}</p>}
         </div>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
+        {/* Designation */}
         <div>
-          <label
-            htmlFor="designation"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#202735] uppercase"
-          >
+          <label htmlFor="designation" className="block text-xs font-medium text-[#202735]">
             Designation <span className="text-[#FF5C07]">*</span>
           </label>
-          <input
-            id="designation"
-            name="designation"
-            type="text"
-            autoComplete="organization-title"
-            required
-            value={values.designation}
-            onChange={(e) => handleChange('designation', e.target.value)}
-            aria-invalid={Boolean(errors.designation)}
-            aria-describedby={errors.designation ? 'designation-error' : undefined}
-            placeholder="Your role or title"
-            className={`${inputBaseClass} ${errors.designation ? 'border-[#FF5C07]' : 'border-[#202735]/15'}`}
-          />
+          <div className="relative mt-1.5">
+            <Briefcase
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#202735]/40"
+              aria-hidden="true"
+            />
+            <input
+              id="designation"
+              name="designation"
+              type="text"
+              autoComplete="organization-title"
+              required
+              value={values.designation}
+              onChange={(e) => handleChange('designation', e.target.value)}
+              placeholder="Your role or title"
+              className={inputClass(Boolean(errors.designation))}
+            />
+          </div>
           {errors.designation && (
-            <p id="designation-error" className="mt-1.5 text-xs text-[#FF5C07]">
-              {errors.designation}
-            </p>
+            <p className="mt-1 text-xs text-[#FF5C07]">{errors.designation}</p>
           )}
         </div>
 
+        {/* Area of Interest */}
         <div>
-          <label
-            htmlFor="areaOfInterest"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#202735] uppercase"
-          >
+          <label htmlFor="areaOfInterest" className="block text-xs font-medium text-[#202735]">
             Area of Interest <span className="text-[#FF5C07]">*</span>
           </label>
           <select
@@ -344,9 +344,9 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
             required
             value={values.areaOfInterest}
             onChange={(e) => handleChange('areaOfInterest', e.target.value)}
-            aria-invalid={Boolean(errors.areaOfInterest)}
-            aria-describedby={errors.areaOfInterest ? 'areaOfInterest-error' : undefined}
-            className={`${inputBaseClass} ${errors.areaOfInterest ? 'border-[#FF5C07]' : 'border-[#202735]/15'}`}
+            className={`mt-1.5 block w-full rounded-lg border bg-white px-4 py-3 text-sm text-[#202735] transition-colors focus:border-[#5366A8] focus:outline-none ${
+              errors.areaOfInterest ? 'border-[#FF5C07]' : 'border-[#202735]/20'
+            }`}
           >
             <option value="">Select an area of interest</option>
             {AREA_OF_INTEREST_OPTIONS.map((option) => (
@@ -356,77 +356,60 @@ export function ContactForm({ defaultAreaOfInterest = '' }: ContactFormProps) {
             ))}
           </select>
           {errors.areaOfInterest && (
-            <p id="areaOfInterest-error" className="mt-1.5 text-xs text-[#FF5C07]">
-              {errors.areaOfInterest}
-            </p>
+            <p className="mt-1 text-xs text-[#FF5C07]">{errors.areaOfInterest}</p>
           )}
         </div>
       </div>
 
+      {/* How can we help? */}
       <div>
         <label
           htmlFor="requirementDescription"
-          className="block text-xs font-semibold tracking-[0.12em] text-[#202735] uppercase"
+          className="block text-xs font-medium text-[#202735]"
         >
-          Brief Description of Requirement <span className="text-[#FF5C07]">*</span>
+          How can we help? <span className="text-[#FF5C07]">*</span>
         </label>
         <textarea
           id="requirementDescription"
           name="requirementDescription"
-          rows={5}
+          rows={4}
           required
           value={values.requirementDescription}
           onChange={(e) => handleChange('requirementDescription', e.target.value)}
-          aria-invalid={Boolean(errors.requirementDescription)}
-          aria-describedby={
-            errors.requirementDescription ? 'requirementDescription-error' : undefined
-          }
-          placeholder="Share a brief overview of your business objectives, timeline or key challenges..."
-          className={`${inputBaseClass} resize-y ${
-            errors.requirementDescription ? 'border-[#FF5C07]' : 'border-[#202735]/15'
+          placeholder="Type your message here..."
+          className={`mt-1.5 block w-full resize-y rounded-lg border bg-white p-4 text-sm text-[#202735] placeholder-[#202735]/40 transition-colors focus:border-[#5366A8] focus:outline-none ${
+            errors.requirementDescription ? 'border-[#FF5C07]' : 'border-[#202735]/20'
           }`}
         />
         {errors.requirementDescription && (
-          <p id="requirementDescription-error" className="mt-1.5 text-xs text-[#FF5C07]">
-            {errors.requirementDescription}
-          </p>
+          <p className="mt-1 text-xs text-[#FF5C07]">{errors.requirementDescription}</p>
         )}
       </div>
 
-      <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center">
-        <Button type="submit" variant="primary" size="lg" disabled={status === 'submitting'}>
+      {/* Submit CTA matching screenshot style */}
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <button
+          type="submit"
+          disabled={status === 'submitting'}
+          className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#FF5C07] px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#e55000] disabled:cursor-not-allowed disabled:opacity-50"
+        >
           {status === 'submitting' ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              <span>Submitting Enquiry...</span>
+              <span>Submitting...</span>
             </>
           ) : (
-            <span>Submit Enquiry</span>
+            <>
+              <span>Get in touch</span>
+              <ChevronsRight className="h-4 w-4" aria-hidden="true" />
+            </>
           )}
-        </Button>
+        </button>
 
-        {CONTACT_CONFIG.consultationBookingUrl ? (
-          <Button href={CONTACT_CONFIG.consultationBookingUrl} variant="outline-dark" size="lg">
-            Schedule an Executive Consultation
-          </Button>
-        ) : (
-          <Button
-            type="button"
-            variant="outline-dark"
-            size="lg"
-            onClick={() => {
-              const el = document.getElementById('consultation-booking-info');
-              el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }}
-          >
-            Schedule an Executive Consultation
-          </Button>
-        )}
-      </div>
-
-      <div className="flex items-center gap-2.5 border-t border-[#202735]/15 pt-5 text-xs text-[#5366A8]">
-        <Shield className="h-4 w-4 shrink-0 text-[#5366A8]" aria-hidden="true" />
-        <span>{SITE_CONFIG.confidentialityStatement}</span>
+        <div className="flex items-center gap-2 text-xs text-[#5366A8]">
+          <Shield className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{SITE_CONFIG.confidentialityStatement}</span>
+        </div>
       </div>
     </form>
   );

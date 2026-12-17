@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/layout/Layout';
 import { AboutPage } from './pages/AboutPage';
+import { BlogsPage } from './pages/BlogsPage';
 import { CareersPage } from './pages/CareersPage';
 import { CaseStudiesPage } from './pages/CaseStudiesPage';
 import { ContactPage } from './pages/ContactPage';
@@ -29,6 +30,7 @@ export function App() {
           <Route path="/how-we-work" element={<HowWeWorkPage />} />
           <Route path="/our-approach" element={<HowWeWorkPage />} />
           <Route path="/case-studies" element={<CaseStudiesPage />} />
+          <Route path="/blogs" element={<BlogsPage />} />
           <Route path="/insights" element={<InsightsPage />} />
           <Route path="/insights/:slug" element={<InsightDetailPage />} />
           <Route path="/our-people" element={<OurPeoplePage />} />

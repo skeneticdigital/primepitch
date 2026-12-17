@@ -4,25 +4,25 @@ interface GeometricWaveBgProps {
 }
 
 /**
- * Generates fine parametric flowing ribbon/wave curves in the exact cyan/aqua
- * line-art aesthetic, rendered subtly behind section content.
+ * Full-width flowing top wave that curves smoothly from the top edge
+ * all the way to the right border with zero mid-section clipping.
  */
 function generateTopRightWavePaths(count: number): string[] {
   const paths: string[] = [];
   for (let i = 0; i < count; i++) {
     const t = i / (count - 1);
-    const startX = -60 + t * 240;
-    const startY = -20 + t * 14;
-    const cp1X = 180 + t * 140;
-    const cp1Y = 230 - t * 90;
-    const cp2X = 430 - t * 60;
-    const cp2Y = 180 - t * 120;
-    const midX = 520 + t * 35;
-    const midY = 75 + t * 40;
-    const cp3X = 610 + t * 50;
-    const cp3Y = -10 + t * 110;
-    const endX = 760 + t * 40;
-    const endY = 175 - t * 145;
+    const startX = 180 + t * 280;
+    const startY = -20;
+    const cp1X = 520 + t * 140;
+    const cp1Y = 260 - t * 90;
+    const cp2X = 940 - t * 80;
+    const cp2Y = 220 - t * 130;
+    const midX = 1100 + t * 50;
+    const midY = 95 + t * 45;
+    const cp3X = 1260 + t * 60;
+    const cp3Y = -20 + t * 130;
+    const endX = 1500;
+    const endY = 210 - t * 180;
 
     paths.push(
       `M ${startX.toFixed(1)} ${startY.toFixed(1)} C ${cp1X.toFixed(1)} ${cp1Y.toFixed(1)}, ${cp2X.toFixed(1)} ${cp2Y.toFixed(1)}, ${midX.toFixed(1)} ${midY.toFixed(1)} S ${cp3X.toFixed(1)} ${cp3Y.toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`
@@ -32,22 +32,22 @@ function generateTopRightWavePaths(count: number): string[] {
 }
 
 /**
- * Left-side sweeping U-curve ribbon inspired directly by the user's reference image:
- * lines descend from the upper-left edge, pinch into a crisp luminous arc at the bottom,
- * and sweep smoothly upward toward the right.
+ * Full-bleed left-to-bottom sweeping curve: enters from the left edge,
+ * sweeps gracefully in a deep smooth arc, and joins seamlessly into the bottom border
+ * (never cut off mid-section).
  */
 function generateLeftSweepPaths(count: number): string[] {
   const paths: string[] = [];
   for (let i = 0; i < count; i++) {
     const t = i / (count - 1);
-    const startX = -30 + t * 65;
-    const startY = -20 + t * 250;
-    const cp1X = 110 + t * 95;
-    const cp1Y = 390 - t * 35;
-    const cp2X = 330 + t * 60;
-    const cp2Y = 445 - t * 18;
-    const endX = 640 + t * 40;
-    const endY = 210 + t * 230;
+    const startX = -40;
+    const startY = 20 + t * 260;
+    const cp1X = 240 + t * 120;
+    const cp1Y = 180 + t * 140;
+    const cp2X = 560 + t * 110;
+    const cp2Y = 390 + t * 45;
+    const endX = 820 + t * 180;
+    const endY = 460;
 
     paths.push(
       `M ${startX.toFixed(1)} ${startY.toFixed(1)} C ${cp1X.toFixed(1)} ${cp1Y.toFixed(1)}, ${cp2X.toFixed(1)} ${cp2Y.toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`
@@ -56,46 +56,38 @@ function generateLeftSweepPaths(count: number): string[] {
   return paths;
 }
 
+/**
+ * Smooth bottom-right ribbon curve that enters from the bottom edge
+ * and exits cleanly through the right edge.
+ */
 function generateBottomRightLoopPaths(count: number): string[] {
   const paths: string[] = [];
   for (let i = 0; i < count; i++) {
     const t = i / (count - 1);
-    const scale = 0.62 + t * 0.52;
-    const shiftX = (t - 0.5) * 44;
-    const shiftY = (t - 0.5) * 32;
-
-    const cx = 260 + shiftX;
-    const cy = 220 + shiftY;
-    const rx = 175 * scale;
-    const ry = 105 * scale;
-    const rot = -18 + t * 26;
-
-    const rad = (rot * Math.PI) / 180;
-    const cos = Math.cos(rad);
-    const sin = Math.sin(rad);
-
-    const pt = (x: number, y: number) => {
-      const px = cx + x * cos - y * sin;
-      const py = cy + x * sin + y * cos;
-      return `${px.toFixed(1)} ${py.toFixed(1)}`;
-    };
+    const startX = 740 + t * 220;
+    const startY = 460;
+    const cp1X = 960 + t * 80;
+    const cp1Y = 260 - t * 60;
+    const cp2X = 1220 - t * 40;
+    const cp2Y = 180 + t * 110;
+    const endX = 1500;
+    const endY = 60 + t * 240;
 
     paths.push(
-      `M ${pt(-rx, 0)} C ${pt(-rx, -ry * 1.25)}, ${pt(rx * 0.6, -ry * 1.15)}, ${pt(rx, 0)} C ${pt(rx * 1.15, ry * 0.9)}, ${pt(-rx * 0.25, ry * 1.25)}, ${pt(-rx * 0.85, ry * 0.35)} C ${pt(-rx * 1.1, -ry * 0.1)}, ${pt(-rx, -ry * 0.4)}, ${pt(-rx, 0)}`
+      `M ${startX.toFixed(1)} ${startY.toFixed(1)} C ${cp1X.toFixed(1)} ${cp1Y.toFixed(1)}, ${cp2X.toFixed(1)} ${cp2Y.toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`
     );
   }
   return paths;
 }
 
-const TOP_RIGHT_WAVE_PATHS = generateTopRightWavePaths(24);
-const LEFT_SWEEP_PATHS = generateLeftSweepPaths(26);
-const BOTTOM_RIGHT_LOOP_PATHS = generateBottomRightLoopPaths(24);
+const TOP_RIGHT_WAVE_PATHS = generateTopRightWavePaths(22);
+const LEFT_SWEEP_PATHS = generateLeftSweepPaths(22);
+const BOTTOM_RIGHT_LOOP_PATHS = generateBottomRightLoopPaths(20);
 
 export function GeometricWaveBg({
   variant = 'light',
   position = 'full',
 }: GeometricWaveBgProps) {
-  // Subtle brand soft blue / light blue wave lines matching the reference
   const strokeColor = variant === 'dark' ? '#9DA8CF' : '#7186B8';
   const baseOpacity = variant === 'dark' ? 0.16 : 0.22;
 
@@ -110,10 +102,11 @@ export function GeometricWaveBg({
     >
       {showLeft && (
         <svg
-          viewBox="0 0 660 440"
+          viewBox="0 0 1440 440"
+          preserveAspectRatio="none"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="absolute -bottom-6 -left-6 h-auto w-[420px] max-w-[85vw] sm:w-[540px] lg:w-[660px]"
+          className="absolute inset-x-0 bottom-0 h-[75%] w-full"
           style={{ opacity: baseOpacity }}
         >
           {LEFT_SWEEP_PATHS.map((d, idx) => (
@@ -130,10 +123,11 @@ export function GeometricWaveBg({
 
       {showTopRight && (
         <svg
-          viewBox="0 0 760 280"
+          viewBox="0 0 1440 320"
+          preserveAspectRatio="none"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="absolute -top-6 right-0 h-auto w-[460px] max-w-[85vw] sm:w-[620px] lg:w-[760px]"
+          className="absolute inset-x-0 top-0 h-[65%] w-full"
           style={{ opacity: baseOpacity }}
         >
           {TOP_RIGHT_WAVE_PATHS.map((d, idx) => (
@@ -150,10 +144,11 @@ export function GeometricWaveBg({
 
       {showBottomRight && (
         <svg
-          viewBox="0 0 520 420"
+          viewBox="0 0 1440 440"
+          preserveAspectRatio="none"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="absolute -right-12 -bottom-16 h-auto w-[340px] max-w-[75vw] sm:w-[440px] lg:w-[520px]"
+          className="absolute inset-x-0 bottom-0 h-[75%] w-full"
           style={{ opacity: baseOpacity }}
         >
           {BOTTOM_RIGHT_LOOP_PATHS.map((d, idx) => (
