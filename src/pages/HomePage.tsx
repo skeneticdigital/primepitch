@@ -311,7 +311,7 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="mt-12 grid gap-px bg-[#202735]/10 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-12 grid gap-px bg-[#202735]/10 sm:grid-cols-2 lg:grid-cols-3">
             {INSIGHT_CATEGORIES.map((category) => (
               <Link
                 key={category.id}

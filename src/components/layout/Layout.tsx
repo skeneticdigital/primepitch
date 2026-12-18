@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
+import { FloatingWhatsApp } from '../ui/FloatingWhatsApp';
 import { Footer } from './Footer';
 import { Header } from './Header';
 
@@ -34,6 +35,7 @@ export function Layout({ children }: LayoutProps) {
         {children}
       </main>
       <Footer />
+      <FloatingWhatsApp />
     </div>
   );
 }

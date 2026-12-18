@@ -1,7 +1,9 @@
 import { ArrowRight, Check } from 'lucide-react';
 import { CONTACT_CONFIG } from '../config/siteConfig';
 import { ENGAGEMENT_COMMITMENTS, WORKING_STAGES } from '../data/howWeWork';
+import { CORPORATE_MEDIA } from '../data/media';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { Button } from '../components/ui/Button';
 import { CtaSection } from '../components/ui/CtaSection';
 import { GeometricWaveBg } from '../components/ui/GeometricWaveBg';
 import { SectionHeading } from '../components/ui/SectionHeading';
@@ -16,43 +18,79 @@ export function HowWeWorkPage() {
 
   return (
     <>
-      {/* Distinctive Light Editorial Hero */}
-      <section className="relative overflow-hidden border-b border-[#202735]/15 bg-white py-20 lg:py-28">
-        <GeometricWaveBg variant="light" position="full" />
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="max-w-4xl">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-[2px] w-8 bg-[#FF5C07]" aria-hidden="true" />
-              <span className="text-[11px] font-semibold tracking-[0.22em] text-[#5366A8] uppercase">
-                How We Work
-              </span>
-            </div>
-            <h1 className="text-4xl leading-[1.1] font-medium text-[#202735] sm:text-5xl lg:text-[56px]">
-              A Structured Approach to Complex Business Mandates.
-            </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#202735]/75 sm:text-lg">
-              Effective consulting requires a clear understanding of the challenge, the right
-              specialist expertise and disciplined execution.
-            </p>
-          </div>
+      {/* Redesigned Executive Dark-Navy Split Hero */}
+      <section className="relative overflow-hidden bg-[#202735] py-20 text-white lg:py-28">
+        <img
+          src={CORPORATE_MEDIA.approachWorkshop.url}
+          alt={CORPORATE_MEDIA.approachWorkshop.alt}
+          className="absolute inset-0 h-full w-full object-cover opacity-20"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#202735]/95 via-[#202735]/90 to-[#202735]/75"
+          aria-hidden="true"
+        />
+        <GeometricWaveBg variant="dark" position="full" />
 
-          {/* Horizontal Progression Bar */}
-          <div className="mt-14 hidden items-center justify-between border-y border-[#202735] py-5 lg:flex">
-            {WORKING_STAGES.map((stage, index) => (
-              <div key={stage.number} className="flex items-center gap-6">
-                <div className="flex items-baseline gap-3">
-                  <span className="font-[var(--font-heading)] text-2xl text-[#FF5C07]">
-                    0{index + 1}
-                  </span>
-                  <span className="text-xs font-semibold tracking-[0.18em] text-[#202735] uppercase">
-                    {stage.label}
-                  </span>
-                </div>
-                {index < WORKING_STAGES.length - 1 && (
-                  <ArrowRight className="h-4 w-4 text-[#5366A8]" aria-hidden="true" />
+        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            {/* Left Content */}
+            <div className="lg:col-span-7">
+              <div className="mb-5 flex items-center gap-3">
+                <span className="h-[2px] w-8 bg-[#FF5C07]" aria-hidden="true" />
+                <span className="text-[11px] font-semibold tracking-[0.22em] text-[#FF5C07] uppercase">
+                  How We Work
+                </span>
+              </div>
+              <h1 className="font-display text-4xl leading-[1.1] font-medium text-white sm:text-5xl lg:text-[54px]">
+                A Structured Approach to Complex Business Mandates.
+              </h1>
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+                Effective consulting requires a clear understanding of the challenge, the right
+                specialist expertise and disciplined execution.
+              </p>
+              <div className="mt-8">
+                {consultationHref ? (
+                  <Button href={consultationHref} variant="primary" size="md">
+                    <span>Schedule an Executive Consultation</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                ) : (
+                  <Button to="/contact?intent=consultation" variant="primary" size="md">
+                    <span>Schedule an Executive Consultation</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
                 )}
               </div>
-            ))}
+            </div>
+
+            {/* Right Interactive 3-Stage Summary Panel */}
+            <div className="lg:col-span-5">
+              <div className="border border-white/15 bg-white/5 p-7 backdrop-blur-sm sm:p-8">
+                <p className="text-[11px] font-semibold tracking-[0.2em] text-[#FF5C07] uppercase">
+                  Our 3-Stage Methodology
+                </p>
+                <div className="mt-6 space-y-5">
+                  {WORKING_STAGES.map((stage, index) => (
+                    <div
+                      key={stage.number}
+                      className="flex items-start gap-4 border-b border-white/10 pb-5 last:border-b-0 last:pb-0"
+                    >
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FF5C07] text-xs font-bold text-white">
+                        0{index + 1}
+                      </span>
+                      <div>
+                        <p className="text-xs font-semibold tracking-[0.14em] text-white uppercase">
+                          {stage.label}
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-white/70">
+                          {stage.heading}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
